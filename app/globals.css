@@ -4,6 +4,17 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* Primary color scale for Rumi base color */
+  --color-rumi-50: #f7f1eb;
+  --color-rumi-100: #e9d9c4;
+  --color-rumi-200: #d9b88f;
+  --color-rumi-300: #c8995a;
+  --color-rumi-400: #b87e38;
+  --color-rumi-500: #8b6339; /* base */
+  --color-rumi-600: #795331;
+  --color-rumi-700: #654429;
+  --color-rumi-800: #503621;
+  --color-rumi-900: #3b2818;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
