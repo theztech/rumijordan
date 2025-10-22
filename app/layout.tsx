@@ -1,15 +1,18 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import { Header } from "@/components/Header";
 import { ThemeProvider } from "@/components/theme-provider";
+import type { Metadata } from "next";
+import { Berkshire_Swash, Rubik } from "next/font/google";
+import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const berkshire = Berkshire_Swash({
   subsets: ["latin"],
+  variable: "--font-berkshire",
+  weight: "400", // only one weight available for this font
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const rubik = Rubik({
+  variable: "--font-rubik",
   subsets: ["latin"],
 });
 
@@ -26,15 +29,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${rubik.className} ${berkshire.variable} antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
+          <section className="dotted-bg">
+            <Header />
+          </section>
           {children}
         </ThemeProvider>
       </body>
