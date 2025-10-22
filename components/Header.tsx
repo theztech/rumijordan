@@ -1,14 +1,13 @@
 "use client";
 import {
   Sheet,
-  SheetClose,
   SheetContent,
   SheetFooter,
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
 import { scrollToSection } from "@/lib/utils";
-import { ExternalLink, MenuIcon, X } from "lucide-react";
+import { ExternalLink, MenuIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -110,7 +109,7 @@ export const Header = () => {
             {menu.map((item) => (
               <Link
                 key={item.label}
-                className="hover:text-rumi-500 w-full text-center py-2 bg-rumi-50 dark:bg-gray-900 hover:bg-gray-800 hover:bg-rumi-100"
+                className="hover:text-rumi-500 w-full text-center py-2 bg-rumi-50 dark:bg-gray-900 dark:hover:bg-gray-800 hover:bg-rumi-100"
                 href={item.href}
               >
                 {item.label}
@@ -122,7 +121,7 @@ export const Header = () => {
           </div>
           <SheetFooter>
             <Border className="dark:invert" />
-            <div className="grid grid-cols-1 sm:grid-cols-2 mt-4 items-center gap-4 justify-center">
+            <div className="grid grid-cols-1 sm:grid-cols-2 mt-4 items-center gap-4 justify-center ">
               <div className="">
                 <h3 className="font-bold text-sm max-sm:text-center">
                   {" "}
@@ -167,11 +166,6 @@ export const Header = () => {
                 </Button>
               </Link>
             </div>
-            <SheetClose>
-              <Button variant="outline" className="rounded-full hidden">
-                <X />
-              </Button>
-            </SheetClose>
           </SheetFooter>
         </SheetContent>
       </Sheet>
