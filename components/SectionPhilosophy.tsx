@@ -31,7 +31,7 @@ export default function SectionPhilosophy() {
               <h3 className="mb-2 text-2xl  font-bold dark:text-white">
                 Craft
               </h3>
-              <p className="text-gray-500 dark:text-gray-400 text-lg">
+              <p className="text-gray-500 dark:text-gray-400 text-lg font-normal">
                 Every cup is prepared with care, using quality beans and honest
                 methods.
               </p>
@@ -43,7 +43,7 @@ export default function SectionPhilosophy() {
               <h3 className="mb-2 text-2xl  font-bold dark:text-white">
                 Space
               </h3>
-              <p className="text-gray-500 dark:text-gray-400 text-lg">
+              <p className="text-gray-500 dark:text-gray-400 text-lg font-normal">
                 Our interiors are thoughtfully designed — natural light,
                 textures, and quiet corners that invite you to linger.
               </p>
@@ -55,7 +55,7 @@ export default function SectionPhilosophy() {
               <h3 className="mb-2 text-2xl  font-bold dark:text-white">
                 Community
               </h3>
-              <p className="text-gray-500 dark:text-gray-400 text-lg">
+              <p className="text-gray-500 dark:text-gray-400 text-lg font-normal">
                 Our spaces are designed for people — to meet, talk, and share
                 daily moments.
               </p>
@@ -65,7 +65,7 @@ export default function SectionPhilosophy() {
                 <TreePalm className="text-rumi-800" />
               </div>
               <h3 className="mb-2 text-2xl  font-bold dark:text-white">Calm</h3>
-              <p className="text-gray-500 dark:text-gray-400 text-lg">
+              <p className="text-gray-500 dark:text-gray-400 text-lg font-normal">
                 Simplicity guides everything we do, from the light to the music
                 in the room.
               </p>
