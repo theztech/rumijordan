@@ -40,6 +40,7 @@ export default function SectionAbout() {
             </p>
           </div>
         </div>
+        {/* Second Column */}
         <div className="grid grid-cols-2 gap-2 mt-8">
           <Image
             className="w-full rounded-lg"
