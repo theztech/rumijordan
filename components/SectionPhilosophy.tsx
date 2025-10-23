@@ -5,7 +5,7 @@ import { SVGLine } from "./SVGLine";
 
 export default function SectionPhilosophy() {
   return (
-    <section className="bg-white dark:bg-gray-900 dotted-bg" id="philosophy">
+    <section className=" dark:bg-gray-900 dotted-bg" id="philosophy">
       <div className="gap-16 items-center py-8 px-4 mx-auto max-w-7xl lg:grid lg:grid-cols-2 lg:py-16 lg:px-6">
         <div className="mt-8 max-lg:hidden">
           <Image className="w-full rounded-lg" src={Image3} alt="TODO" />
@@ -16,7 +16,7 @@ export default function SectionPhilosophy() {
             Our Philosophy
             <SVGLine />
           </span>
-          <h2 className="mb-4 text-5xl tracking-tight font-extrabold text-gray-900 dark:text-white mt-4">
+          <h2 className="mb-6 text-5xl tracking-tight font-extrabold text-gray-900 dark:text-white mt-4">
             Designed for the art of slowing down
           </h2>
           <p className="mb-4 text-lg font-normal text-gray-500 dark:text-gray-400">

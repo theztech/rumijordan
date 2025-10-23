@@ -10,8 +10,8 @@ export const SVGLine = ({ width = "100" }: { width?: string }) => {
       <path
         d="M2 6.75068C53.4722 -1.10509 368.533 2.14284 451.5 6.75085"
         stroke="currentColor"
-        stroke-width="2.5"
-        stroke-linecap="round"
+        strokeWidth="2.5"
+        strokeLinecap="round"
       ></path>
     </svg>
   );
