@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import svgContact from "../public/barista-rumi.svg";
+import { SVGBarista } from "./SVGBarista";
 import { SVGLine } from "./SVGLine";
 
 export default function SectionConnect() {
@@ -86,11 +85,9 @@ export default function SectionConnect() {
 
         {/* Second Column */}
         <div className="self-end">
-          <Image
-            src={svgContact}
-            className="max-w-full mx-auto"
-            alt="Rumi's Barista Illustration"
-          />
+          <div className="w-full">
+            <SVGBarista />
+          </div>
         </div>
       </div>
     </section>
