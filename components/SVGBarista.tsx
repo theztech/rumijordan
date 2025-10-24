@@ -1,7 +1,7 @@
 export const SVGBarista = () => {
   return (
     <svg viewBox="0 0 849 1047" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <g clip-path="url(#a)">
+      <g clipPath="url(#a)">
         <path
           d="M711.368 134.546c39.974 0 72.379-30.119 72.379-67.273C783.747 30.12 751.342 0 711.368 0c-39.974 0-72.379 30.12-72.379 67.273 0 37.154 32.405 67.273 72.379 67.273Z"
           fill="#FF6884"

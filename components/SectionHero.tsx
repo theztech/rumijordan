@@ -5,7 +5,7 @@ import Link from "next/link";
 export default function SectionHero() {
   return (
     <>
-      <section className="flex flex-col items-center pb-48 text-center text-sm text-white max-md:px-2 bg-[url('/image-hero-darken.webp')] bg-cover bg-center relative">
+      <section className="flex flex-col items-center py-24 md:py-48 text-center text-sm text-white max-md:px-2 bg-[url('/image-hero-darken.webp')] bg-cover bg-center relative">
         <div className="absolute top-0 left-0 w-full height-[100%] bg-red-50"></div>
         <div className="flex flex-wrap items-center justify-center gap-1 p-1.5 mt-24 md:mt-28 rounded-full border border-slate-400 text-xs bg-amber-50">
           <p className="text-rumi-500 font-bold text-md">

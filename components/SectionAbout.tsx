@@ -9,12 +9,12 @@ export default function SectionAbout() {
   return (
     <section className="bg-rumi-50 dark:bg-gray-900" id="about">
       <div className="gap-16 items-center py-8 px-4 mx-auto max-w-7xl lg:grid lg:grid-cols-2 lg:py-16 lg:px-6">
-        <div className="font-lightsm:text-lg dark:text-gray-400">
+        <div className="sm:text-lg dark:text-gray-400">
           <span className="relative pr-1 font-berkshire text-2xl dark:text-rumi-50">
             Our Story
             <SVGLine />
           </span>
-          <h2 className="mb-4 text-5xl tracking-tight font-extrabold text-gray-900 dark:text-white mt-4">
+          <h2 className="mb-4 text-4xl md:text-5xl tracking-tight font-extrabold text-gray-900 dark:text-white mt-4">
             From one street in Amman to a city tradition.
           </h2>
           <div className="flex flex-col gap-4">

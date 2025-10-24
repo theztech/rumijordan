@@ -11,15 +11,15 @@ import ImageP3 from "../public/image-rumi-p-4.jpg";
 
 export default function SectionGallery() {
   return (
-    <section className="bg-rumi-50 dark:bg-gray-900" id="gallery">
+    <section className="bg-white dark:bg-gray-900" id="gallery">
       <div className="gap-16 items-center py-8 px-4 mx-auto max-w-7xl lg:py-16 lg:px-6">
         <div className="section-header max-w-xl">
-          <h2 className="mb-6 text-5xl tracking-tight font-extrabold text-gray-900 dark:text-white mt-4">
-            From The{" "}
-            <span className="relative">
-              Gallery
-              <SVGLine />
-            </span>
+          <span className="relative pr-1 font-berkshire text-2xl dark:text-rumi-50">
+            From the gallery
+            <SVGLine />
+          </span>
+          <h2 className="mb-6 text-4xl md:text-5xl tracking-tight font-extrabold text-gray-900 dark:text-white mt-4">
+            Moments that tell our story
           </h2>
           <p className="mb-4 text-lg text-gray-500 dark:text-gray-400">
             Capturing the warmth of our cafés — the light, the laughter, and the

@@ -9,10 +9,10 @@ export default function SectionConnect() {
       <div className="gap-16 items-center py-8 px-4 mx-auto max-w-7xl lg:py-16 lg:px-6 lg:grid lg:grid-cols-3">
         {/* First Column */}
         <div className="lg:col-span-2">
-          <span className="relative font-berkshire">
+          <span className="relative pr-1 font-berkshire text-2xl dark:text-rumi-50">
             Get In Touch <SVGLine />
           </span>
-          <h2 className="mb-6 text-5xl tracking-tight font-extrabold text-gray-900 dark:text-white mt-4">
+          <h2 className="mb-6 text-4xl md:text-5xl tracking-tight font-extrabold text-gray-900 dark:text-white mt-4">
             Let’s stay connected
           </h2>
           <p className="mb-4 text-lg text-gray-500 dark:text-gray-400">
@@ -86,8 +86,8 @@ export default function SectionConnect() {
         </div>
 
         {/* Second Column */}
-        <div className="self-end">
-          <div className="w-full">
+        <div className="lg:self-end w-full">
+          <div className="max-w-[50%] lg:max-w-full mx-auto">
             <SVGBarista />
           </div>
         </div>
