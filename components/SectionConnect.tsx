@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SVGBarista } from "./SVGBarista";
 import { SVGLine } from "./SVGLine";
+import { Border } from "./Border";
 
 export default function SectionConnect() {
   return (
@@ -21,7 +22,7 @@ export default function SectionConnect() {
 
           <div className="grid sm:grid-cols-2 gap-4 sm:col-span-2 mt-8">
             {/* Contact Info Box */}
-            <div className="sm:max-w-sm p-8 bg-rumi-50  dark:bg-gray-900 dark:border-gray-700 rounded-2xl">
+            <div className="sm:max-w-sm p-8 border dotted-bg  dark:bg-gray-900 dark:border-gray-700 rounded-2xl">
               <h5 className="mt-2 text-lg font-bold text-gray-900 dark:text-white">
                 Say hello
               </h5>
@@ -37,7 +38,7 @@ export default function SectionConnect() {
               </a>
             </div>
 
-            <div className="sm:max-w-sm p-8 bg-rumi-50  dark:bg-gray-900 dark:border-gray-700 rounded-2xl">
+            <div className="sm:max-w-sm p-8 border dotted-bg  dark:bg-gray-900 dark:border-gray-700 rounded-2xl">
               <h5 className="mt-2 text-lg font-bold text-gray-900 dark:text-white">
                 Call us directly
               </h5>
@@ -50,7 +51,7 @@ export default function SectionConnect() {
               </a>
             </div>
 
-            <div className="sm:max-w-sm p-8 bg-rumi-50  dark:bg-gray-900 dark:border-gray-700 rounded-2xl">
+            <div className="sm:max-w-sm p-8 border dotted-bg  dark:bg-gray-900 dark:border-gray-700 rounded-2xl">
               <h5 className="mt-2 text-lg font-bold text-gray-900 dark:text-white">
                 Rumi Cafe and Deli
               </h5>
@@ -58,6 +59,7 @@ export default function SectionConnect() {
               <p className="mb-3 font-normal text-md text-gray-500 dark:text-gray-400">
                 Find us on the map below.
               </p>
+
               <Link
                 href="https://maps.app.goo.gl/Qx3u2HQVCzZTCm267"
                 className="text-rumi-500  underline"
@@ -66,7 +68,7 @@ export default function SectionConnect() {
                 Al-Shariaah College St. 14, Amman, Jordan
               </Link>
             </div>
-            <div className="sm:max-w-sm p-8 bg-rumi-50  dark:bg-gray-900 dark:border-gray-700 rounded-2xl">
+            <div className="sm:max-w-sm p-8 border dotted-bg  dark:bg-gray-900 dark:border-gray-700 rounded-2xl">
               <h5 className="mt-2 text-lg font-bold text-gray-900 dark:text-white">
                 Opening Hours
               </h5>
