@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { SVGBarista } from "./SVGBarista";
 import { SVGLine } from "./SVGLine";
-import { Border } from "./Border";
 
 export default function SectionConnect() {
   return (

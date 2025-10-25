@@ -28,7 +28,7 @@ function sanitize(input: unknown): string {
     .trim();
 }
 
-export async function sendEmail(prevState: any, formData: FormData) {
+export async function sendEmail(prevState: unknown, formData: FormData) {
   console.log(formData);
 
   try {
