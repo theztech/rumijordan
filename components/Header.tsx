@@ -12,19 +12,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Border } from "./Border";
+import { SocialMedia } from "./SocialMedia";
 import { ThemeToggle } from "./theme-toggle";
 import { Button } from "./ui/button";
-import Footer from "./Footer";
-import { SocialMedia } from "./SocialMedia";
 // TODO: Implement menu items for the main menu
 const menu = [
   {
-    label: "About",
-    href: "#about",
+    label: "The Story",
+    href: "#TODO",
   },
   {
-    label: "Our Story",
-    href: "TODO",
+    label: "The Menu",
+    href: "#TODO",
   },
   {
     label: "Contact Us",
@@ -65,7 +64,7 @@ export const Header = () => {
           <Link className="hover:text-rumi-500" href="/menu">
             The Menu
           </Link>
-          <Link className="hover:text-rumi-500" href="#">
+          <Link className="hover:text-rumi-500" href="/contact">
             Contact Us
           </Link>
         </nav>
@@ -128,6 +127,13 @@ export const Header = () => {
                     priority
                   />
                 </Link>
+                <p className="text-center max-w-xl text-xs font-normal leading-relaxed mt-2">
+                  More than a café — Rumi is a daily ritual shared by a city.
+                  Born in Jabal Al Lweibdeh and growing through Abdoun and Rumi
+                  Deli, we continue to serve spaces where people pause, taste,
+                  and connect over the simple beauty of good coffee and
+                  conversation.
+                </p>
                 <SocialMedia />
               </div>
             </SheetFooter>

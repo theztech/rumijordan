@@ -1,9 +1,9 @@
+import Footer from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ThemeProvider } from "@/components/theme-provider";
 import type { Metadata } from "next";
 import { Berkshire_Swash, Rubik } from "next/font/google";
 import "./globals.css";
-import Footer from "@/components/Footer";
 
 const berkshire = Berkshire_Swash({
   subsets: ["latin"],
