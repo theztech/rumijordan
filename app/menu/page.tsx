@@ -97,7 +97,7 @@ export default function OurMenu() {
                   data-testid={section.illustrationPos}
                   className={clsx(
                     "flex pointer-events-none absolute inset-0 items-baseline",
-                    "transform -translate-y-10 md:-translate-y-10 z-0",
+                    "transform md:-translate-y-10 z-0",
                     `justify-${section.illustrationPos || "start"}`,
                   )}
                 >
@@ -107,7 +107,7 @@ export default function OurMenu() {
                       alt=""
                       className="
                           w-[min(720px,82%)]
-                          opacity-10 md:opacity-25
+                          opacity-25
                           mix-blend-multiply
                           mask-[radial-gradient(ellipse_at_center,black_75%,transparent_85%)]
                           select-none
