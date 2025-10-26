@@ -114,20 +114,7 @@ export default function ContactUsPage() {
                   className="bg-red-100 dark:bg-rumi-50"
                 >
                   <AlertCircleIcon />
-                  <AlertTitle>Hmm... something went wrong.</AlertTitle>
-                  <AlertDescription>
-                    Your email couldn’t be delivered. Give it another try in a
-                    bit.
-                  </AlertDescription>
-                </Alert>
-              )}
-              {state.error && (
-                <Alert
-                  variant="destructive"
-                  className="bg-red-100 dark:bg-rumi-50"
-                >
-                  <AlertCircleIcon />
-                  <AlertTitle>Hmm... something went wrong.</AlertTitle>
+                  <AlertTitle> {state.error}</AlertTitle>
                   <AlertDescription>
                     Your email couldn’t be delivered. Give it another try in a
                     bit.

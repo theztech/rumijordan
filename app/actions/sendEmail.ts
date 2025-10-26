@@ -29,8 +29,6 @@ function sanitize(input: unknown): string {
 }
 
 export async function sendEmail(prevState: unknown, formData: FormData) {
-  console.log(formData);
-
   try {
     // Simulate getting IP (for rate limit)
     // In real deployments (e.g., Vercel), you can get IP from request headers via middleware
@@ -95,7 +93,7 @@ export async function sendEmail(prevState: unknown, formData: FormData) {
     `;
 
     await transporter.sendMail({
-      from: `"Rumi Website" <${process.env.EMAIL_USER}>`,
+      from: `"Rumi Website - " <${email}>`,
       to: process.env.EMAIL_RECIPIENTS,
       subject: `Rumi's Website - Contact Form Submission from ${name} - ${email}`,
       html,
@@ -104,6 +102,9 @@ export async function sendEmail(prevState: unknown, formData: FormData) {
     return { success: true, error: null };
   } catch (error) {
     console.error("Error sending email:", error);
-    return { success: false, error: "Failed to send email." };
+    return {
+      success: false,
+      error: "Something went wrong.",
+    };
   }
 }
