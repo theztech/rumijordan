@@ -6,28 +6,33 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { scrollToSection } from "@/lib/utils";
 import { ExternalLink, MenuIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Border } from "./Border";
+import { Navigation } from "./NavigationMenu";
 import { SocialMedia } from "./SocialMedia";
 import { ThemeToggle } from "./theme-toggle";
 import { Button } from "./ui/button";
+
 // TODO: Implement menu items for the main menu
-const menu = [
+const menuItems = [
   {
     label: "The Story",
-    href: "#TODO",
+    href: "/#about",
   },
   {
     label: "The Menu",
-    href: "#TODO",
+    href: "/menu",
+  },
+  {
+    label: "Our Philosophy",
+    href: "/#philosophy",
   },
   {
     label: "Contact Us",
-    href: "#contact",
+    href: "/contact",
   },
 ];
 
@@ -47,27 +52,9 @@ export const Header = () => {
             priority
           />
         </Link>
-        <nav
-          id="main-menu"
-          className="items-center justify-center  gap-8 text-gray-900 dark:text-rumi-50 hidden md:flex"
-        >
-          <Link
-            className="hover:text-rumi-500"
-            href="#about"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToSection("about");
-            }}
-          >
-            The Story
-          </Link>
-          <Link className="hover:text-rumi-500" href="/menu">
-            The Menu
-          </Link>
-          <Link className="hover:text-rumi-500" href="/contact">
-            Contact Us
-          </Link>
-        </nav>
+
+        <Navigation.Menu />
+
         <div className="flex items-center space-x-4 text-gray-600 dark:text-rumi-50">
           <ThemeToggle />
           <Link
@@ -75,7 +62,7 @@ export const Header = () => {
             href="https://jaha.co/"
             target="_blank"
           >
-            <Button className="rounded-full w-full flex items-center">
+            <Button className="rounded-full w-full flex items-center max-lg:hidden">
               To Jahangir
               <ExternalLink />
             </Button>
@@ -97,20 +84,8 @@ export const Header = () => {
               </SheetTitle>
             </SheetHeader>
 
-            <nav
-              className="flex flex-col gap-4 w-full mt-8 h-full "
-              id="mobile-nav"
-            >
-              {menu.map((item) => (
-                <Link
-                  key={item.label}
-                  className="hover:text-rumi-500 w-full text-center py-2 bg-rumi-50 dark:bg-gray-900 dark:hover:bg-gray-800 hover:bg-rumi-100"
-                  href={item.href}
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
+            <Navigation.Mobile />
+
             <div className="text-center">
               <ThemeToggle />
             </div>

@@ -46,7 +46,7 @@ export default function ContactUsPage() {
                   id="name"
                   name="name"
                   autoComplete="name"
-                  placeholder="John Doe"
+                  placeholder="e.g. John Doe"
                   className="bg-rumi-50 focus:bg-white px-4 py-6 h-aut rounded-2xl"
                   required
                 />
@@ -59,7 +59,7 @@ export default function ContactUsPage() {
                   id="email"
                   name="email"
                   autoComplete="email"
-                  placeholder="John.doe@example.com"
+                  placeholder="e.g. John.doe@example.com"
                   className="bg-rumi-50 focus:bg-white px-4 py-6 h-aut rounded-2xl"
                   required
                 />
@@ -72,7 +72,7 @@ export default function ContactUsPage() {
                   id="tel"
                   name="tel"
                   autoComplete="tel"
-                  placeholder="+962790000000"
+                  placeholder="e.g. +962790000000"
                   className="bg-rumi-50 focus:bg-white px-4 py-6 h-aut rounded-2xl"
                 />
               </div>

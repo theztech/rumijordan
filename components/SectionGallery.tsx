@@ -62,34 +62,15 @@ export default function SectionGallery() {
             <Image src={ImageP1} alt="" />
           </div>
 
-          {/* The style square - and 2 portraits */}
-          <div>
-            <Image src={Image1} alt="" />
-          </div>
-          <div className="row-span-2">
-            <Image src={ImageP1} alt="" />
-          </div>
-          <div className="row-span-2">
-            <Image src={ImageP4} alt="" />
-          </div>
-
-          {/* The style square - and 2 portraits */}
-          <div>
-            <Image src={Image1} alt="" />
-          </div>
-          <div className="row-span-2">
-            <Image src={ImageP1} alt="" />
-          </div>
-          <div className="row-span-2">
-            <Image src={ImageP2} alt="" />
-          </div>
-
           {/* End with two squares */}
           <div>
-            <Image src={Image1} alt="" />
+            <Image src={Image2} alt="" />
           </div>
           <div>
             <Image src={Image1} alt="" />
+          </div>
+          <div>
+            <Image src={Image2} alt="" />
           </div>
         </div>
       </div>

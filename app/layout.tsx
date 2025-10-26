@@ -1,9 +1,9 @@
 import Footer from "@/components/Footer";
-import { Header } from "@/components/Header";
 import { ThemeProvider } from "@/components/theme-provider";
 import type { Metadata } from "next";
 import { Berkshire_Swash, Rubik } from "next/font/google";
 import "./globals.css";
+import { Header } from "@/components/Header";
 
 const berkshire = Berkshire_Swash({
   subsets: ["latin"],
@@ -18,7 +18,10 @@ const rubik = Rubik({
 });
 
 export const metadata: Metadata = {
-  title: "Rumi Café – A Neighborhood Café in Amman",
+  title: {
+    default: "Rumi Café – A Neighborhood Café in Amman",
+    template: "%s | Rumi Café",
+  },
   description:
     "Rumi Café is a neighborhood space in Jabal Al Lweibdeh, Amman, serving specialty coffee, fine tea, and moments of connection since 2013.",
 };

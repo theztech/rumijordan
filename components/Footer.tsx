@@ -5,7 +5,7 @@ import { SocialMedia } from "./SocialMedia";
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-linear-to-b  from-(--color-rumi-50) to-[#FFFFFF] text-gray-800 dark:bg-none dark:text-rumi-50">
+    <footer className="w-full border-t bg-linear-to-b  from-(--color-rumi-50) to-[#FFFFFF] text-gray-800 dark:bg-none dark:text-rumi-50">
       <div className="max-w-7xl mx-auto px-6 py-12 flex flex-col items-center">
         <div className="flex items-center space-x-3 mb-6">
           <Link href="/">
