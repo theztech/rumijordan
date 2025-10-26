@@ -6,11 +6,12 @@ type MenuSection = {
   illustrationPos?: "start" | "end";
   items: MenuItem[];
 };
-import { CakeSlice, Coffee, CupSoda } from "lucide-react";
+import { Coffee, CupSoda, IceCreamBowl } from "lucide-react";
 import SVGCoffee from "../public/svg-coffee.svg";
-import SVGTea from "../public/svg-tea.svg";
 import SVGDesserts from "../public/svg-desserts.svg";
+import SVGTea from "../public/svg-tea.svg";
 
+import { SVGCup } from "@/components/SVGCup";
 import { StaticImport } from "next/dist/shared/lib/get-img-props";
 
 export const rumiMenu: MenuSection[] = [
@@ -95,7 +96,7 @@ export const rumiMenu: MenuSection[] = [
   },
   {
     label: "Tea",
-    icon: Coffee,
+    icon: SVGCup,
     illustration: SVGTea,
     items: [
       {
@@ -197,7 +198,7 @@ export const rumiMenu: MenuSection[] = [
   },
   {
     label: "Desserts",
-    icon: CakeSlice,
+    icon: IceCreamBowl,
     illustration: SVGDesserts,
     illustrationPos: "end",
     items: [
