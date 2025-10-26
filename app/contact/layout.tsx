@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "../globals.css";
-import { Header } from "@/components/Header";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -8,14 +7,10 @@ export const metadata: Metadata = {
     "Reach out to Rumi Café in Jabal Al Lweibdeh, Amman. Find our location, working hours, and ways to connect with our team",
 };
 
-export default function RootLayout({
+export default function ContactPageLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <>
-      <Header /> {children}
-    </>
-  );
+  return <>{children}</>;
 }
