@@ -30,7 +30,7 @@ export default function SectionHero() {
           </button>
           <Link href="/menu">
             <button className="uppercase cursor-pointer bg-white text-slate-800 hover:bg-gray-300 text-nowrap px-8 md:px-10 h-12 mr-2 rounded-full font-medium transition mt-8">
-              The Menu
+              Our Menu
             </button>
           </Link>
         </div>

@@ -23,7 +23,7 @@ const menuItems = [
     href: "/#about",
   },
   {
-    label: "The Menu",
+    label: "Our Menu",
     href: "/menu",
   },
   {
