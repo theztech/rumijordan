@@ -14,7 +14,7 @@ export default function SectionConnect() {
           <h2 className="mb-6 text-4xl md:text-5xl tracking-tight font-extrabold text-gray-900 dark:text-white mt-4">
             Let’s stay connected
           </h2>
-          <p className="mb-4 text-lg text-gray-500 dark:text-gray-400">
+          <p className="mb-4 text-lg text-gray-700 dark:text-gray-400">
             We’re always glad to hear from those who share our love for calm
             spaces, good coffee, and genuine moments.
           </p>

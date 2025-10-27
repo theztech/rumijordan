@@ -1,23 +1,19 @@
 type MenuItem = { name: string; price: string; description?: string };
 type MenuSection = {
   label: string;
-  icon?: React.FC;
   illustration?: string | StaticImport;
   illustrationPos?: "start" | "end";
   items: MenuItem[];
 };
-import { Coffee, CupSoda, IceCreamBowl } from "lucide-react";
 import SVGCoffee from "../public/svg-coffee.svg";
 import SVGDesserts from "../public/svg-desserts.svg";
 import SVGTea from "../public/svg-tea.svg";
 
-import { SVGCup } from "@/components/SVGCup";
 import { StaticImport } from "next/dist/shared/lib/get-img-props";
 
 export const rumiMenu: MenuSection[] = [
   {
     label: "Coffee & Comforts",
-    icon: Coffee,
     illustration: SVGCoffee,
     items: [
       {
@@ -95,8 +91,7 @@ export const rumiMenu: MenuSection[] = [
     ],
   },
   {
-    label: "Tea",
-    icon: SVGCup,
+    label: "Teas & Rituals",
     illustration: SVGTea,
     items: [
       {
@@ -175,7 +170,7 @@ export const rumiMenu: MenuSection[] = [
   },
   {
     label: "Cold Drinks",
-    icon: CupSoda,
+
     items: [
       { name: "Iced Latté", price: "3.75" },
       { name: "Espresso Freddo", price: "3.25" },
@@ -198,7 +193,6 @@ export const rumiMenu: MenuSection[] = [
   },
   {
     label: "Desserts",
-    icon: IceCreamBowl,
     illustration: SVGDesserts,
     illustrationPos: "end",
     items: [

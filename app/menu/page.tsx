@@ -24,16 +24,16 @@ export default function OurMenu() {
 
   return (
     <section className="bg-rumi-50 dark:bg-gray-900 pt-24 dotted-bg border">
-      <div className="gap-16 items-center py-8 px-4 mx-auto max-w-7xl lg:grid lg:grid-cols-2 lg:py-16 lg:px-6">
-        <div className="max-w-[50%] lg:max-w-[75%] md:mx-auto">
+      <div className="items-center py-8 px-4 mx-auto max-w-5xl grid lg:grid-cols-2 lg:gap-16 lg:py-16 lg:px-6">
+        <div className="max-w-[50%] lg:max-w-[75%] mx-auto">
           <Image src={SVGIllustrationMenu} alt="SVG Illustration for Menu" />
         </div>
 
-        <div className="sm:text-lg dark:text-gray-400">
-          <h2 className="mb-4 text-5xl tracking-tight font-extrabold text-gray-900 dark:text-white mt-4">
+        <div className="sm:text-lg dark:text-gray-400 max-lg:max-w-xl max-lg:mx-auto max-lg:text-center">
+          <h2 className="mb-4 text-4xl md:text-5xl tracking-tight font-extrabold text-gray-900 dark:text-white mt-4">
             Crafted with care, served with heart{" "}
           </h2>
-          <p className="mb-4 text-lg text-gray-500 dark:text-gray-400">
+          <p className="mb-4 text-lg text-gray-700 dark:text-gray-400">
             From morning coffee to evening tea, every cup and bite reflects our
             love for simple, honest flavor.
           </p>
@@ -64,7 +64,6 @@ export default function OurMenu() {
                   className="max-md:nth-of-type-[n+3]:hidden text-sm md:text-lg bg-background data-[state=active]:border-primary dark:data-[state=active]:border-primary data-[state=active]:text-foreground text-muted-foreground dark:text-muted-foreground hover:text-foreground dark:hover:text-foreground hover:border-muted-foreground/30 h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none"
                 >
                   {section.label}
-                  {section.icon && <section.icon />}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -77,7 +76,6 @@ export default function OurMenu() {
                   className="text-sm md:text-lg bg-background data-[state=active]:border-primary dark:data-[state=active]:border-primary data-[state=active]:text-foreground text-muted-foreground dark:text-muted-foreground hover:text-foreground dark:hover:text-foreground hover:border-muted-foreground/30 h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none"
                 >
                   {section.label}
-                  {section.icon && <section.icon />}
                 </TabsTrigger>
               ))}
             </TabsList>

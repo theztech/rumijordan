@@ -30,7 +30,7 @@ export default function ContactUsPage() {
           <h2 className="mb-4 text-4xl md:text-5xl tracking-tight font-extrabold text-gray-900 dark:text-white mt-4">
             We’re always happy to hear from you
           </h2>
-          <p className="mb-4 text-lg text-gray-500 dark:text-gray-400">
+          <p className="mb-4 text-lg text-gray-700 dark:text-gray-400">
             Whether it’s a question, a visit, or a kind word — we value every
             connection.
           </p>

@@ -21,7 +21,7 @@ export default function SectionGallery() {
           <h2 className="mb-6 text-4xl md:text-5xl tracking-tight font-extrabold text-gray-900 dark:text-white mt-4">
             Moments that tell our story
           </h2>
-          <p className="mb-4 text-lg text-gray-500 dark:text-gray-400">
+          <p className="mb-4 text-lg text-gray-700 dark:text-gray-400">
             Capturing the warmth of our cafés — the light, the laughter, and the
             calm that defines each moment.
           </p>

@@ -46,7 +46,6 @@ export const metadata: Metadata = {
     canonical: "https://rumijordan.vercel.app",
   },
   robots: { index: true, follow: true },
-  themeColor: "#faf6f0",
 };
 
 export default function RootLayout({

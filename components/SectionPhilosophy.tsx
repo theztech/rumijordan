@@ -11,7 +11,7 @@ export default function SectionPhilosophy() {
           <Image className="w-full rounded-lg" src={Image3} alt="TODO" />
         </div>
 
-        <div className="font-light sm:text-lg dark:text-gray-400">
+        <div className="sm:text-lg dark:text-gray-400">
           <span className="relative pr-1 font-berkshire text-2xl dark:text-rumi-50">
             Our Philosophy
             <SVGLine />
@@ -19,7 +19,7 @@ export default function SectionPhilosophy() {
           <h2 className="mb-6 text-4xl md:text-5xl tracking-tight font-extrabold text-gray-900 dark:text-white mt-4">
             Designed for the art of slowing down
           </h2>
-          <p className="mb-4 text-lg font-normal text-gray-500 dark:text-gray-400">
+          <p className="mb-4 text-lg text-gray-700 dark:text-gray-400">
             From Amman’s streets to your cup, Rumi reflects thoughtful design,
             honest craft, and a love for everyday beauty.
           </p>
