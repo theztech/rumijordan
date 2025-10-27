@@ -123,16 +123,15 @@ export default function OurMenu() {
                 {section.items.map((item) => (
                   <div
                     key={item.name}
-                    className=" group
+                    className="group
                      relative
-                     py-4 px-4
+                     py-1
+
                      -mx-4
-                     rounded-xl
-                     border border-transparent
-                     transition-all"
+                    "
                   >
                     <div className="flex items-center gap-3">
-                      <h3 className="text-md font-semibold text-gray-900 dark:text-rumi-50">
+                      <h3 className="text- md:text-lg font-semibold text-gray-900 dark:text-rumi-50">
                         {item.name}
                       </h3>
 
