@@ -34,9 +34,9 @@ export default function SectionAbout() {
             </p>
 
             <p>
-              Over the years, Rumi grew beyond its first home. Through{" "}
-              <span className="text-amber-700 font-bold relative">
-                Rumi Deli <SVGLine />{" "}
+              Over the years, Rumi grew beyond its first home. Through
+              <span className="text-amber-700 font-bold relative mx-1">
+                Rumi Deli <SVGLine />
               </span>
               and other corners of the city, each space carries the same spirit:{" "}
               Mediterranean inspiration, honest flavors, and a genuine sense of
