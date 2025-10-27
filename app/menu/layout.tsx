@@ -11,9 +11,9 @@ export const metadata: Metadata = {
       "Explore Rumi Café’s menu of coffee, tea, and desserts — a reflection of our craft, culture, and community in Jabal Al Lweibdeh.",
     images: [
       {
-        url: "/og-rumi.png",
+        url: "/og-menu.png",
         width: 1200,
-        height: 617,
+        height: 630,
         alt: "Rumi Café in Jabal Al Lweibdeh, Amman",
       },
     ],
