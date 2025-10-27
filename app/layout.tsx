@@ -36,7 +36,7 @@ export const metadata: Metadata = {
       {
         url: "/og-rumi.png",
         width: 1200,
-        height: 630,
+        height: 617,
         alt: "Rumi Café in Jabal Al Lweibdeh, Amman",
       },
     ],
