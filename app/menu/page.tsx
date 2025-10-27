@@ -25,10 +25,8 @@ export default function OurMenu() {
   return (
     <section className="bg-rumi-50 dark:bg-gray-900 pt-24 dotted-bg border">
       <div className="gap-16 items-center py-8 px-4 mx-auto max-w-7xl lg:grid lg:grid-cols-2 lg:py-16 lg:px-6">
-        <div className="lg:self-end w-full">
-          <div className="max-w-[50%] lg:max-w-[75%] mx-auto">
-            <Image src={SVGIllustrationMenu} alt="SVG Illustration for Menu" />
-          </div>
+        <div className="max-w-[50%] lg:max-w-[75%] md:mx-auto">
+          <Image src={SVGIllustrationMenu} alt="SVG Illustration for Menu" />
         </div>
 
         <div className="sm:text-lg dark:text-gray-400">
