@@ -16,26 +16,6 @@ import { SocialMedia } from "./SocialMedia";
 import { ThemeToggle } from "./theme-toggle";
 import { Button } from "./ui/button";
 
-// TODO: Implement menu items for the main menu
-const menuItems = [
-  {
-    label: "The Story",
-    href: "/#about",
-  },
-  {
-    label: "Our Menu",
-    href: "/menu",
-  },
-  {
-    label: "Our Philosophy",
-    href: "/#philosophy",
-  },
-  {
-    label: "Contact Us",
-    href: "/contact",
-  },
-];
-
 export const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
 

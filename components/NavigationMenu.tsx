@@ -7,7 +7,7 @@ import clsx from "clsx";
 // TODO: Implement menu items for the main menu
 const menuItems = [
   {
-    label: "The Story",
+    label: "Our Story",
     href: "/#about",
   },
   {
