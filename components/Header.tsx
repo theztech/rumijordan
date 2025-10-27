@@ -83,10 +83,10 @@ export const Header = () => {
                   />
                 </Link>
                 <p className="text-center max-w-xl text-xs font-normal leading-relaxed mt-2">
-                  More than a café — Rumi is a daily ritual shared by a city.
-                  Born in Jabal Al Lweibdeh and growing through Abdoun and Rumi
-                  Deli, we continue to serve spaces where people pause, taste,
-                  and connect over the simple beauty of good coffee and
+                  More than a café: Rumi is a daily ritual shared by a city.
+                  Born in Jabal Al Lweibdeh and growing through Rumi Deli, we
+                  continue to serve spaces where people pause, taste, and
+                  connect over the simple beauty of good coffee and
                   conversation.
                 </p>
                 <SocialMedia />

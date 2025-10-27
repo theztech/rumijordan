@@ -20,23 +20,36 @@ export default function SectionAbout() {
           <div className="flex flex-col gap-4">
             <p>
               Rumi Café opened its doors in Jabal Al Lweibdeh in 2013 with a
-              simple idea — to create a neighborhood café that felt both
-              familiar and intentional. A space where people could slow down,
-              enjoy a cup of coffee or tea, and reconnect with the city around
-              them.
+              simple idea: to create a neighborhood café that felt both familiar
+              and intentional. A space where people could slow down, enjoy a cup
+              of coffee or tea, and reconnect with the city around them.
             </p>
+
             <p>
-              From the beginning, design played a quiet but central role. The
+              From the beginning, design played a quiet yet central role. The
               light, the music, and the balance of materials were all chosen to
-              reflect warmth and ease. The goal was never just to serve coffee,
-              but to create a rhythm — one that invites calm and conversation in
-              equal measure.
+              reflect warmth and ease. The goal was never just to serve coffee
+              but to create a rhythm that invites calm and conversation in equal
+              measure.
             </p>
+
             <p>
-              Over the years, Rumi grew beyond its first home. From Abdoun to
-              Rumi Deli, each new space carries the same spirit: Mediterranean
-              inspiration, honest flavors, and a genuine sense of community that
-              continues to shape Amman’s café culture.
+              Over the years, Rumi grew beyond its first home. Through{" "}
+              <span className="text-amber-700 font-bold relative">
+                Rumi Deli <SVGLine />{" "}
+              </span>
+              and other corners of the city, each space carries the same spirit:{" "}
+              Mediterranean inspiration, honest flavors, and a genuine sense of
+              community that continues to shape Amman’s café culture.
+            </p>
+
+            <p>
+              Today, Rumi stands as part of the city’s everyday life, a place
+              where mornings begin, afternoons stretch, and evenings linger. Its
+              story is written in small gestures: the sound of cups, the scent
+              of freshly ground beans , and the quiet comfort of familiarity. In
+              a changing city, Rumi remains a steady presence — timeless,
+              thoughtful, and unmistakably Amman.
             </p>
           </div>
         </div>
