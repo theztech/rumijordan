@@ -24,6 +24,29 @@ export const metadata: Metadata = {
   },
   description:
     "Rumi Café is a neighborhood space in Jabal Al Lweibdeh, Amman, serving specialty coffee, fine tea, and moments of connection since 2013.",
+  openGraph: {
+    title: "Rumi Café – A Neighborhood Café in Amman",
+    description:
+      "A café rooted in Amman’s culture — serving specialty coffee, fine tea, and community since 2013.",
+    url: "https://rumijordan.vercel.app",
+    siteName: "Rumi Café",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/og-rumi.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Rumi Café in Jabal Al Lweibdeh, Amman",
+      },
+    ],
+  },
+  metadataBase: new URL("https://rumijordan.vercel.app"),
+  alternates: {
+    canonical: "https://rumijordan.vercel.app",
+  },
+  robots: { index: true, follow: true },
+  themeColor: "#faf6f0",
 };
 
 export default function RootLayout({
