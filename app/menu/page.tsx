@@ -55,7 +55,7 @@ export default function OurMenu() {
           className="max-w-5xl mx-auto"
           onValueChange={handleTabChange}
         >
-          <div className="sticky  z-30 bg-background/80  top-[67px] md:top-[75px] w-full p-4 backdrop-blur">
+          <div className="sticky z-30 bg-background/80  top-[67px] md:top-[75px] w-full p-4 backdrop-blur">
             <TabsList className="bg-background rounded-none border-b p-0 w-full">
               {rumiMenu.map((section) => (
                 <TabsTrigger
@@ -120,7 +120,6 @@ export default function OurMenu() {
                     className="group
                      relative
                      py-1
-
                      -mx-4
                     "
                   >

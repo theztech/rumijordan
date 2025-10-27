@@ -20,7 +20,7 @@ export const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="fixed top-0 left-0 w-full z-999 bg-rumi-50 border-b dark:bg-gray-800">
+    <div className="fixed top-0 left-0 w-full z-999 bg-background/80 border-b backdrop-blur">
       <header className="max-w-7xl flex items-center justify-between px-6 py-3 md:py-4 mx-auto w-full">
         <Link href="/">
           <Image
