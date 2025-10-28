@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { rumiMenu } from "@/lib/menu-data";
-import { slug } from "@/lib/utils";
+import { cn, slug } from "@/lib/utils";
 import { useRef } from "react";
 import SVGIllustrationMenu from "../../public/svg-group-menu.svg";
 
@@ -38,7 +38,10 @@ export default function OurMenu() {
             love for simple, honest flavor.
           </p>
 
-          <Button className="uppercase max-md:hidden" onClick={handleTabChange}>
+          <Button
+            className="uppercase max-md:hidden rounded-2xl"
+            onClick={handleTabChange}
+          >
             {" "}
             Explore Our Menu Now{" "}
           </Button>
@@ -46,7 +49,7 @@ export default function OurMenu() {
       </div>
 
       <main
-        className="max-w-7xl lg:px-6 px-0 mx-6 md:mx-auto bg-white dark:bg-gray-900 lg:py-8 border rounded-2xl mb-16"
+        className="max-w-7xl lg:px-6 px-0 mx-6 md:mx-auto bg-rumi-100 dark:bg-gray-900 lg:py-8 border rounded-2xl mb-16"
         id="menu-section"
       >
         <Tabs
@@ -55,25 +58,35 @@ export default function OurMenu() {
           className="max-w-5xl mx-auto"
           onValueChange={handleTabChange}
         >
-          <div className="sticky z-30 bg-background/80  top-[67px] md:top-[75px] w-full p-4 backdrop-blur">
-            <TabsList className="bg-background rounded-none border-b p-0 w-full">
+          <div className="sticky z-30 top-[67px] md:top-[75px] w-full p-4 backdrop-blur bg-rumi-100/80 dark:bg-gray-900/80">
+            <TabsList className="rounded-2xl border-b border-rumi-200 p-0 w-full bg-rumi-200 dark:bg-gray-800 dark:border-0">
               {rumiMenu.map((section) => (
                 <TabsTrigger
                   key={section.label}
                   value={slug(section.label)}
-                  className="max-md:nth-of-type-[n+3]:hidden text-sm md:text-lg bg-background data-[state=active]:border-primary dark:data-[state=active]:border-primary data-[state=active]:text-foreground text-muted-foreground dark:text-muted-foreground hover:text-foreground dark:hover:text-foreground hover:border-muted-foreground/30 h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none"
+                  className={cn(
+                    "text-sm md:text-md data-[state=active]:border-primary dark:data-[state=active]:border-primary",
+                    "data-[state=active]:text-foreground text-gray-800 dark:text-muted-foreground",
+                    "hover:text-foreground dark:hover:text-foreground hover:border-muted-foreground/30 h-full",
+                    "rounded-2xl border-0 border-transparent data-[state=active]:shadow-none max-md:nth-of-type-[n+3]:hidden",
+                  )}
                 >
                   {section.label}
                 </TabsTrigger>
               ))}
             </TabsList>
 
-            <TabsList className="bg-background mt-4 rounded-none border-b p-0 w-full md:hidden">
+            <TabsList className="rounded-2xl border-b border-rumi-200 p-0 w-full bg-rumi-200 dark:bg-gray-800 dark:border-0 mt-4 md:hidden">
               {rumiMenu.slice(2, 4).map((section) => (
                 <TabsTrigger
                   key={section.label}
                   value={slug(section.label)}
-                  className="text-sm md:text-lg bg-background data-[state=active]:border-primary dark:data-[state=active]:border-primary data-[state=active]:text-foreground text-muted-foreground dark:text-muted-foreground hover:text-foreground dark:hover:text-foreground hover:border-muted-foreground/30 h-full rounded-none border-0 border-b-2 border-transparent data-[state=active]:shadow-none"
+                  className={cn(
+                    "text-sm md:text-md data-[state=active]:border-primary dark:data-[state=active]:border-primary",
+                    "data-[state=active]:text-foreground text-gray-800 dark:text-muted-foreground",
+                    "hover:text-foreground dark:hover:text-foreground hover:border-muted-foreground/30 h-full",
+                    "rounded-2xl border-0 border-transparent data-[state=active]:shadow-none",
+                  )}
                 >
                   {section.label}
                 </TabsTrigger>
