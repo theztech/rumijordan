@@ -39,7 +39,7 @@ const NavigationMenu = () => {
 
       <nav
         id="main-menu"
-        className="items-center justify-center gap-8 text-gray-900 dark:text-rumi-50 hidden md:flex text-sm"
+        className="items-center justify-center gap-8 text-gray-900 dark:text-rumi-50 hidden md:flex text-base"
       >
         {menuItems.map((item, index) => {
           const _isActive = pathname === item.href;

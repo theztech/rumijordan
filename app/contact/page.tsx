@@ -40,7 +40,9 @@ export default function ContactUsPage() {
           <form action={formAction}>
             <div className="grid gap-8">
               <div className="grid w-full items-center gap-3">
-                <Label htmlFor="name">Your name</Label>
+                <Label className="font-extrabold" htmlFor="name">
+                  Your name
+                </Label>
                 <Input
                   type="text"
                   id="name"
@@ -53,7 +55,9 @@ export default function ContactUsPage() {
               </div>
 
               <div className="grid w-full items-center gap-3">
-                <Label htmlFor="email">Your email</Label>
+                <Label className="font-extrabold" htmlFor="email">
+                  Your email
+                </Label>
                 <Input
                   type="email"
                   id="email"
@@ -66,7 +70,9 @@ export default function ContactUsPage() {
               </div>
 
               <div className="grid w-full items-center gap-3">
-                <Label htmlFor="tel">Phone number</Label>
+                <Label className="font-extrabold" htmlFor="tel">
+                  Phone number
+                </Label>
                 <Input
                   type="tel"
                   id="tel"
@@ -78,7 +84,9 @@ export default function ContactUsPage() {
               </div>
 
               <div className="grid w-full gap-3">
-                <Label htmlFor="message">Your message</Label>
+                <Label className="font-extrabold" htmlFor="message">
+                  Your message
+                </Label>
                 <Textarea
                   placeholder="Type your message here."
                   id="message"

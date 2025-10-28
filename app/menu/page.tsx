@@ -68,7 +68,7 @@ export default function OurMenu() {
                     "text-sm md:text-md data-[state=active]:border-primary dark:data-[state=active]:border-primary",
                     "data-[state=active]:text-foreground text-gray-800 dark:text-muted-foreground",
                     "hover:text-foreground dark:hover:text-foreground hover:border-muted-foreground/30 h-full",
-                    "rounded-2xl border-0 border-transparent data-[state=active]:shadow-none max-md:nth-of-type-[n+3]:hidden",
+                    "rounded-2xl border-0 border-transparent data-[state=active]:shadow-none max-md:nth-of-type-[n+3]:hidden font-extrabold",
                   )}
                 >
                   {section.label}
@@ -85,7 +85,7 @@ export default function OurMenu() {
                     "text-sm md:text-md data-[state=active]:border-primary dark:data-[state=active]:border-primary",
                     "data-[state=active]:text-foreground text-gray-800 dark:text-muted-foreground",
                     "hover:text-foreground dark:hover:text-foreground hover:border-muted-foreground/30 h-full",
-                    "rounded-2xl border-0 border-transparent data-[state=active]:shadow-none",
+                    "rounded-2xl border-0 border-transparent data-[state=active]:shadow-none font-extrabold",
                   )}
                 >
                   {section.label}
@@ -142,13 +142,13 @@ export default function OurMenu() {
                       {/* dotted leader */}
                       <div className="flex-1 border-t border-dotted border-rumi-800 dark:border-rumi-50 translate-y-1" />
 
-                      <div className="text-md font-normal text-rumi-500 dark:text-rumi-50 tabular-nums">
+                      <div className="text-md font-extrabold text-rumi-900 dark:text-rumi-50 tabular-nums">
                         {item.price} JD
                       </div>
                     </div>
 
                     {!!item.description && (
-                      <p className=" dark:text-rumi-50 mt-2 text-sm text-muted-foreground group-hover:text-foreground/80">
+                      <p className=" dark:text-rumi-50 mt-2 text-sm text-gray-700 group-hover:text-foreground/80">
                         {item.description}
                       </p>
                     )}

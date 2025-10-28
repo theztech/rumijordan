@@ -1,20 +1,32 @@
 import Footer from "@/components/Footer";
+import { Header } from "@/components/Header";
 import { ThemeProvider } from "@/components/theme-provider";
 import type { Metadata } from "next";
-import { Berkshire_Swash, Rubik } from "next/font/google";
+import { Berkshire_Swash } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
-import { Header } from "@/components/Header";
+
+const rumiFont = localFont({
+  src: [
+    {
+      path: "./font/Rumi-Regular.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./font/Rumi-Bold.otf",
+      weight: "800",
+      style: "bold",
+    },
+  ],
+  variable: "--font-rubik",
+});
 
 const berkshire = Berkshire_Swash({
   subsets: ["latin"],
   variable: "--font-berkshire",
   weight: "400", // only one weight available for this font
   display: "swap",
-});
-
-const rubik = Rubik({
-  variable: "--font-rubik",
-  subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
@@ -55,7 +67,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${rubik.className} ${berkshire.variable} antialiased`}>
+      <body
+        className={`${rumiFont.className} ${berkshire.variable} antialiased`}
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
