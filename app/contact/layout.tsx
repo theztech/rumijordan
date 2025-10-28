@@ -11,7 +11,7 @@ export const metadata: Metadata = {
       "We’re always happy to hear from you. View our location, opening hours, and contact details.",
     images: [
       {
-        url: "/og-rumi.png",
+        url: "/og-rumi.jpg",
         width: 1200,
         height: 617,
         alt: "Rumi Café in Jabal Al Lweibdeh, Amman",
