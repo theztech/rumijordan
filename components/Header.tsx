@@ -49,7 +49,7 @@ export const Header = () => {
 
         <div className="flex items-center space-x-4 text-gray-600 dark:text-rumi-50">
           <Link className="hidden md:flex" href="/menu">
-            <Button className="rounded-full w-full flex items-center">
+            <Button className="rounded-full w-full flex items-center font-extrabold">
               Explore Our Menu
             </Button>
           </Link>

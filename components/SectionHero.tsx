@@ -24,12 +24,12 @@ export default function SectionHero() {
         <div className="flex gap-2 ">
           <button
             onClick={() => scrollToSection("about")}
-            className="uppercase cursor-pointer bg-rumi-500 text-rumi-50 hover:bg-rumi-700 text-nowrap px-8 md:px-10 h-12 mr-2 rounded-full font-medium transition mt-8"
+            className="uppercase cursor-pointer bg-rumi-500 text-rumi-50 hover:bg-rumi-700 text-nowrap px-8 md:px-10 h-12 mr-2 rounded-full font-extrabold transition mt-8"
           >
-            The Story
+            Our Story
           </button>
           <Link href="/menu">
-            <button className="uppercase cursor-pointer bg-white text-slate-800 hover:bg-gray-300 text-nowrap px-8 md:px-10 h-12 mr-2 rounded-full font-medium transition mt-8">
+            <button className="uppercase cursor-pointer bg-white text-slate-800 hover:bg-gray-300 text-nowrap px-8 md:px-10 h-12 mr-2 rounded-full font-extrabold transition mt-8">
               Our Menu
             </button>
           </Link>
