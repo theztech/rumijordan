@@ -12,7 +12,7 @@ export default function Footer() {
             <Image
               className="dark:invert"
               src="/logo-rumi.svg"
-              alt="Next.js logo"
+              alt="RUMI'S LOGO"
               width={180}
               height={38}
               priority
@@ -29,7 +29,8 @@ export default function Footer() {
       </div>
       <Border className="dark:invert" />
       <div className="max-w-7xl mx-auto px-6 py-4 text-center text-sm  text-rumi-500 dark:text-rumi-50">
-        <Link href="/">Rumi</Link> ©2025. All rights reserved.
+        <Link href="/">Rumi</Link> ©{new Date().getFullYear()}. All rights
+        reserved.
       </div>
     </footer>
   );

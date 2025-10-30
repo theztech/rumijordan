@@ -101,7 +101,7 @@ export const Header = () => {
                 <Image
                   className="dark:invert"
                   src="/logo-rumi.svg"
-                  alt="Next.js logo"
+                  alt="RUMI's logo"
                   width={140}
                   height={38}
                   priority
