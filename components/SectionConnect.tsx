@@ -1,6 +1,24 @@
 import Link from "next/link";
 import { SVGBarista } from "./SVGBarista";
 import { SVGLine } from "./SVGLine";
+import { AtSign, Mail } from "lucide-react";
+
+type ConnectBox = React.ComponentProps<"div"> & {
+  title: string;
+  description: string;
+};
+
+function ConnectBox({ title, description, children }: ConnectBox) {
+  return (
+    <div className="dark:text-rumi-50">
+      <h5 className="mt-2 text-lg font-bold text-slate-900 dark:text-white">
+        {title}
+      </h5>
+      <p className="text-slate-700 dark:text-rumi-100 mb-2">{description}</p>
+      {children}
+    </div>
+  );
+}
 
 export default function SectionConnect() {
   return (
@@ -19,7 +37,57 @@ export default function SectionConnect() {
             spaces, good coffee, and genuine moments.
           </p>
 
-          <div className="grid sm:grid-cols-2 gap-4 sm:col-span-2 mt-8">
+          <div className="mt-8 grid lg:grid-cols-2 gap-x-4 gap-y-12 border hover:border-primary transition-colors duration-300 py-6 px-6 rounded-2xl">
+            <ConnectBox
+              title="Say hello"
+              description="Our team can respond in real time."
+            >
+              <Link
+                href="mailto:info@rumijordan.com"
+                className="text-rumi-500 dark:text-white underline flex items-center"
+              >
+                info@rumijordan.com
+              </Link>
+            </ConnectBox>
+
+            <ConnectBox
+              title="Call us directly"
+              description="Available during working hours."
+            >
+              <Link
+                href="tel:+96264644131"
+                className="text-rumi-500 dark:text-white underline"
+              >
+                +962 64644131
+              </Link>
+            </ConnectBox>
+
+            <ConnectBox
+              title=" Our location"
+              description="Find us on the map below."
+            >
+              <Link
+                href="https://maps.app.goo.gl/Qx3u2HQVCzZTCm267"
+                className="text-rumi-500 underline dark:text-white"
+                target="_blank"
+              >
+                Al-Shariaah College St. 14, Amman, Jordan
+              </Link>
+            </ConnectBox>
+
+            <ConnectBox
+              title="Opening Hours"
+              description="Find our opening hours below."
+            >
+              <ul className="list-disc list-inside text-sm">
+                <li>Saturday - Thursday: 7:00 AM - 11:30 PM</li>
+                <li>Friday: 7:00 AM - 1:00 PM</li>
+                <li>Friday: 1:30 PM - 11:30 PM</li>
+              </ul>
+            </ConnectBox>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4 sm:col-span-2 mt-8 hidden">
             {/* Contact Info Box */}
             <div className="sm:max-w-sm p-8 border dotted-bg  dark:bg-gray-900 dark:border-gray-700 rounded-2xl">
               <h5 className="mt-2 text-lg font-bold text-gray-900 dark:text-white">

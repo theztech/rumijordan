@@ -15,7 +15,7 @@ export default function SectionAbout() {
             <SVGLine />
           </span>
           <h2 className="mb-4 text-4xl md:text-5xl tracking-tight font-extrabold text-gray-900 dark:text-white mt-4">
-            From one street in Amman to a city tradition.
+            From one street in Amman to a city tradition
           </h2>
           <div className="flex flex-col gap-4">
             <p>
