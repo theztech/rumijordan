@@ -10,8 +10,17 @@ export default function Footer() {
         <div className="flex items-center space-x-3 mb-6">
           <Link href="/">
             <Image
-              className="dark:invert"
+              className="dark:hidden"
               src="/logo-rumi.svg"
+              alt="RUMI'S LOGO"
+              width={180}
+              height={38}
+              priority
+            />
+
+            <Image
+              className="hidden dark:block"
+              src="/logo-rumi-dark.svg"
               alt="RUMI'S LOGO"
               width={180}
               height={38}

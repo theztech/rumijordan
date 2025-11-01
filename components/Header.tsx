@@ -99,9 +99,18 @@ export const Header = () => {
               <Border />
               <div className="flex items-center space-x-3 mb-6 justify-center mt-4 flex-col">
                 <Image
-                  className="dark:invert"
+                  className="dark:hidden"
                   src="/logo-rumi.svg"
-                  alt="RUMI's logo"
+                  alt="RUMI'S LOGO"
+                  width={140}
+                  height={38}
+                  priority
+                />
+
+                <Image
+                  className="hidden dark:block"
+                  src="/logo-rumi-dark.svg"
+                  alt="RUMI'S LOGO"
                   width={140}
                   height={38}
                   priority

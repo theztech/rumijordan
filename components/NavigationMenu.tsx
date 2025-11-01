@@ -28,9 +28,18 @@ const NavigationMenu = () => {
     <div className="flex items-center">
       <Link href="/" className="md:mr-10">
         <Image
-          className="dark:invert"
+          className="dark:hidden"
           src="/logo-rumi.svg"
-          alt="Rumi - رومي"
+          alt="RUMI'S LOGO"
+          width={140}
+          height={38}
+          priority
+        />
+
+        <Image
+          className="hidden dark:block"
+          src="/logo-rumi-dark.svg"
+          alt="RUMI'S LOGO"
           width={140}
           height={38}
           priority
@@ -48,7 +57,7 @@ const NavigationMenu = () => {
               key={index}
               className={clsx(
                 "hover:text-rumi-500",
-                _isActive && "text-rumi-800 font-bold dark:text-white",
+                _isActive && "text-rumi-800 font-bold dark:text-white"
               )}
               href={item.href}
             >
@@ -72,7 +81,7 @@ const NavigationMobile = () => {
             key={item.label}
             className={clsx(
               "hover:text-rumi-500 w-full text-center py-2 bg-rumi-50 dark:bg-gray-900 dark:hover:bg-gray-800 hover:bg-rumi-100",
-              _isActive && "font-bold dark:bg-rumi-500 bg-rumi-200",
+              _isActive && "font-bold dark:bg-rumi-500 bg-rumi-200"
             )}
             href={item.href}
           >
