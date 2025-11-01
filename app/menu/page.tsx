@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { rumiMenu } from "@/lib/menu-data";
+import { rumiMenu } from "./menu-data";
 import { cn, slug } from "@/lib/utils";
 import { useRef } from "react";
 import SVGIllustrationMenu from "../../public/svg-group-menu.svg";
@@ -68,7 +68,7 @@ export default function OurMenu() {
                     "text-sm md:text-md data-[state=active]:border-primary dark:data-[state=active]:border-primary",
                     "data-[state=active]:text-foreground text-gray-800 dark:text-muted-foreground",
                     "hover:text-foreground dark:hover:text-foreground hover:border-muted-foreground/30 h-full",
-                    "rounded-2xl border-0 border-transparent data-[state=active]:shadow-none max-md:nth-of-type-[n+3]:hidden font-extrabold",
+                    "rounded-2xl border-0 border-transparent data-[state=active]:shadow-none max-md:nth-of-type-[n+3]:hidden font-extrabold"
                   )}
                 >
                   {section.label}
@@ -85,7 +85,7 @@ export default function OurMenu() {
                     "text-sm md:text-md data-[state=active]:border-primary dark:data-[state=active]:border-primary",
                     "data-[state=active]:text-foreground text-gray-800 dark:text-muted-foreground",
                     "hover:text-foreground dark:hover:text-foreground hover:border-muted-foreground/30 h-full",
-                    "rounded-2xl border-0 border-transparent data-[state=active]:shadow-none font-extrabold",
+                    "rounded-2xl border-0 border-transparent data-[state=active]:shadow-none font-extrabold"
                   )}
                 >
                   {section.label}
@@ -103,7 +103,7 @@ export default function OurMenu() {
                   className={clsx(
                     "flex pointer-events-none absolute inset-0 items-baseline",
                     "transform md:-translate-y-10 z-0",
-                    `justify-${section.illustrationPos || "start"}`,
+                    `justify-${section.illustrationPos || "start"}`
                   )}
                 >
                   {!!section.illustration && (
