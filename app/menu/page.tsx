@@ -5,7 +5,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { rumiMenu } from "./menu-data";
 import { cn, slug } from "@/lib/utils";
 import { useRef } from "react";
-import SVGIllustrationMenu from "../../public/svg-group-menu.svg";
+import SVGIllustrationMenu from "./images/svg-group-menu.svg";
 
 import clsx from "clsx";
 import Image from "next/image";
