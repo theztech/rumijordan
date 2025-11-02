@@ -1,3 +1,4 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
 import { Border } from "./Border";
@@ -21,7 +22,7 @@ export default function Footer() {
             <Image
               className="hidden dark:block"
               src="/logo-rumi-dark.svg"
-              alt="RUMI'S LOGO"
+              alt="RUMI'S Dark Logo"
               width={180}
               height={38}
               priority

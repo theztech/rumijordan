@@ -29,6 +29,8 @@ const berkshire = Berkshire_Swash({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
 export const metadata: Metadata = {
   title: {
     default: "Rumi Café – A Neighborhood Café in Amman",
@@ -40,7 +42,7 @@ export const metadata: Metadata = {
     title: "Rumi Café – A Neighborhood Café in Amman",
     description:
       "A café rooted in Amman’s culture — serving specialty coffee, fine tea, and community since 2013.",
-    url: "https://rumijordan.vercel.app",
+    url: siteUrl,
     siteName: "Rumi Café",
     locale: "en_US",
     type: "website",
@@ -53,9 +55,9 @@ export const metadata: Metadata = {
       },
     ],
   },
-  metadataBase: new URL("https://rumijordan.vercel.app"),
+  metadataBase: new URL(siteUrl),
   alternates: {
-    canonical: "https://rumijordan.vercel.app",
+    canonical: siteUrl,
   },
   robots: { index: true, follow: true },
 };
