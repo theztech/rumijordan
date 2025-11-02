@@ -101,7 +101,7 @@ export const Header = () => {
                 <Image
                   className="dark:hidden"
                   src="/logo-rumi.svg"
-                  alt="RUMI'S LOGO"
+                  alt="RUMI'S logo"
                   width={140}
                   height={38}
                   priority
@@ -110,7 +110,7 @@ export const Header = () => {
                 <Image
                   className="hidden dark:block"
                   src="/logo-rumi-dark.svg"
-                  alt="RUMI'S LOGO"
+                  alt="RUMI'S Dark logo"
                   width={140}
                   height={38}
                   priority

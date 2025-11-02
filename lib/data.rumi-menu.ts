@@ -1,15 +1,7 @@
-import { StaticImageData } from "next/image";
-import SVGCoffee from "./images/svg-coffee.svg";
-import SVGDesserts from "./images/svg-desserts.svg";
-import SVGTea from "./images/svg-tea.svg";
-
-type MenuItem = { name: string; price: string; description?: string };
-type MenuSection = {
-  label: string;
-  illustration?: string | StaticImageData;
-  illustrationPos?: "start" | "end";
-  items: MenuItem[];
-};
+import SVGCoffee from "../public/rumi-menu/svg-coffee.svg";
+import SVGDesserts from "../public/rumi-menu/svg-desserts.svg";
+import SVGTea from "../public/rumi-menu/svg-tea.svg";
+import { MenuSection } from "./types";
 
 export const rumiMenu: MenuSection[] = [
   {

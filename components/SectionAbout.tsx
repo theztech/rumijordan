@@ -95,22 +95,22 @@ export default function SectionAbout() {
           <Image
             className="w-full rounded-lg"
             src={Image3}
-            alt="office content 1"
+            alt="Rumi Image 1"
           />
           <Image
             className="mt-4 w-full lg:mt-10 rounded-lg"
             src={Image4}
-            alt="office content 2"
+            alt="Rumi Image 2"
           />
           <Image
             className="-mt-4 w-full lg:-mt-10 rounded-lg"
             src={Image5}
-            alt="office content 2"
+            alt="Rumi Image 2"
           />
           <Image
             className="w-full rounded-lg"
             src={Image6}
-            alt="office content 2"
+            alt="Rumi Image 2"
           />
         </div>
       </div>

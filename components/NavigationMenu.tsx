@@ -19,6 +19,10 @@ const menuItems = [
     label: "Contact Us",
     href: "/contact",
   },
+  {
+    label: "-Deli",
+    href: "/deli",
+  },
 ];
 
 const NavigationMenu = () => {

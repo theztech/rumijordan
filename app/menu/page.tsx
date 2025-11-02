@@ -2,13 +2,12 @@
 
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { rumiMenu } from "./menu-data";
+import { rumiMenu } from "@/lib/data.rumi-menu";
 import { cn, slug } from "@/lib/utils";
-import { useRef } from "react";
-import SVGIllustrationMenu from "./images/svg-group-menu.svg";
-
 import clsx from "clsx";
 import Image from "next/image";
+import { useRef } from "react";
+import SVGIllustrationMenu from "../../public/rumi-menu/svg-group-menu.svg";
 
 export default function OurMenu() {
   const defaultValue = slug(rumiMenu[0].label);
