@@ -8,7 +8,7 @@ export default function SectionHero() {
       <section className="flex flex-col items-center py-24 md:py-48 text-center text-sm text-white max-md:px-2 bg-[url('/image-hero-darken.webp')] bg-cover bg-center relative">
         <div className="flex flex-wrap items-center justify-center gap-1 p-1.5 mt-24 md:mt-28 rounded-full border border-slate-400 text-xs bg-amber-50">
           <p className="text-rumi-500 font-bold text-md">
-            10+ Years of Coffee &amp; Community
+            10+ Years of Taste &amp; Community
           </p>
         </div>
 

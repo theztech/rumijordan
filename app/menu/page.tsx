@@ -8,6 +8,7 @@ import clsx from "clsx";
 import Image from "next/image";
 import { useRef } from "react";
 import SVGIllustrationMenu from "../../public/rumi-menu/svg-group-menu.svg";
+import { rumiDeliMenu } from "@/lib/data.deli-menu";
 
 export default function OurMenu() {
   const defaultValue = slug(rumiMenu[0].label);
@@ -40,6 +41,7 @@ export default function OurMenu() {
           <Button
             className="uppercase max-md:hidden rounded-2xl"
             onClick={handleTabChange}
+            variant={"outline"}
           >
             {" "}
             Explore Our Menu Now{" "}
@@ -54,20 +56,55 @@ export default function OurMenu() {
         <Tabs
           defaultValue={defaultValue}
           ref={tabsRef}
-          className="max-w-5xl mx-auto"
+          className="max-w-7xl mx-auto"
           onValueChange={handleTabChange}
         >
           <div className="sticky z-30 top-[67px] md:top-[75px] w-full p-4 backdrop-blur bg-rumi-100/80 dark:bg-gray-900/80">
-            <TabsList className="rounded-2xl border-b border-rumi-200 p-0 w-full bg-rumi-200 dark:bg-gray-800 dark:border-0">
-              {rumiMenu.map((section) => (
+            {/* edge fades */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 right-0 z-10">
+              {/* left fade */}
+              <div
+                className={cn(
+                  "absolute left-0 top-0 h-full w-12",
+                  "bg-linear-to-r from-rumi-100/95 via-rumi-100/60 to-transparent",
+                  "dark:from-gray-900/95 dark:via-gray-900/60",
+                  "transition-colors duration-300"
+                )}
+              />
+              {/* right fade */}
+              <div
+                className={cn(
+                  "absolute right-0 top-0 h-full w-12",
+                  "bg-linear-to-l from-rumi-100/95 via-rumi-100/60 to-transparent",
+                  "dark:from-gray-900/95 dark:via-gray-900/60",
+                  "transition-colors duration-300"
+                )}
+              />
+            </div>
+
+            <TabsList
+              className={cn(
+                "rounded-2xl border-b border-rumi-200 w-full",
+                "bg-rumi-200 dark:bg-gray-800 dark:border-0",
+                // mobile-friendly horizontal scroll
+                "flex gap-2 overflow-x-auto overscroll-x-contain",
+                "flex-nowrap whitespace-nowrap scroll-smooth snap-x snap-mandatory",
+                // hide scrollbar
+                "[&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']"
+              )}
+            >
+              {[...rumiMenu, ...rumiDeliMenu].map((section) => (
                 <TabsTrigger
                   key={section.label}
                   value={slug(section.label)}
+                  data-tab={slug(section.label)}
                   className={cn(
                     "text-sm md:text-md data-[state=active]:border-primary dark:data-[state=active]:border-primary",
                     "data-[state=active]:text-foreground text-gray-800 dark:text-muted-foreground",
                     "hover:text-foreground dark:hover:text-foreground hover:border-muted-foreground/30 h-full",
-                    "rounded-2xl border-0 border-transparent data-[state=active]:shadow-none max-md:nth-of-type-[n+3]:hidden font-extrabold"
+                    "rounded-2xl border-0 border-transparent data-[state=active]:shadow-none font-extrabold",
+                    // important for horizontal scroll UX
+                    "shrink-0 snap-start px-3 py-2"
                   )}
                 >
                   {section.label}
@@ -75,25 +112,10 @@ export default function OurMenu() {
               ))}
             </TabsList>
 
-            <TabsList className="rounded-2xl border-b border-rumi-200 p-0 w-full bg-rumi-200 dark:bg-gray-800 dark:border-0 mt-4 md:hidden">
-              {rumiMenu.slice(2, 4).map((section) => (
-                <TabsTrigger
-                  key={section.label}
-                  value={slug(section.label)}
-                  className={cn(
-                    "text-sm md:text-md data-[state=active]:border-primary dark:data-[state=active]:border-primary",
-                    "data-[state=active]:text-foreground text-gray-800 dark:text-muted-foreground",
-                    "hover:text-foreground dark:hover:text-foreground hover:border-muted-foreground/30 h-full",
-                    "rounded-2xl border-0 border-transparent data-[state=active]:shadow-none font-extrabold"
-                  )}
-                >
-                  {section.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
+            {/* removed the second TabsList (md:hidden) — no longer needed because we scroll */}
           </div>
 
-          {rumiMenu.map((section) => (
+          {[...rumiMenu, ...rumiDeliMenu].map((section) => (
             <TabsContent key={section.label} value={slug(section.label)}>
               <div className="rounded-lg p-10 flex flex-col gap-6 mx-auto mt-4 md:mt-8 relative">
                 <div
@@ -110,12 +132,12 @@ export default function OurMenu() {
                       src={section.illustration}
                       alt=""
                       className="
-                          w-[min(720px,82%)]
-                          opacity-25
-                          mix-blend-multiply
-                          mask-[radial-gradient(ellipse_at_center,black_75%,transparent_85%)]
-                          select-none
-                        "
+                      w-[min(720px,82%)]
+                      opacity-25
+                      mix-blend-multiply
+                      mask-[radial-gradient(ellipse_at_center,black_75%,transparent_85%)]
+                      select-none
+                    "
                     />
                   )}
                 </div>
@@ -125,22 +147,12 @@ export default function OurMenu() {
                 </h2>
 
                 {section.items.map((item) => (
-                  <div
-                    key={item.name}
-                    className="group
-                     relative
-                     py-1
-                     -mx-4
-                    "
-                  >
+                  <div key={item.name} className="group relative py-1 -mx-4">
                     <div className="flex items-center gap-3">
                       <h3 className="text- md:text-lg font-semibold text-gray-900 dark:text-rumi-50">
                         {item.name}
                       </h3>
-
-                      {/* dotted leader */}
                       <div className="flex-1 border-t border-dotted border-rumi-800 dark:border-rumi-50 translate-y-1" />
-
                       <div className="text-md font-extrabold text-rumi-900 dark:text-rumi-50 tabular-nums">
                         {item.price} JD
                       </div>
