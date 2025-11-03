@@ -29,11 +29,10 @@ export default function Footer() {
             />
           </Link>
         </div>
-        <p className="text-center max-w-xl text-sm font-normal leading-relaxed ">
-          More than a café: Rumi is a daily ritual shared by a city. Born in
-          Jabal Al Lweibdeh and growing through Rumi Deli, we continue to serve
-          spaces where people pause, taste, and connect over the simple beauty
-          of good coffee and conversation.
+        <p className="text-center max-w-md text-sm font-normal leading-relaxed ">
+          Rooted in Jabal Al-Lweibdeh and woven into the city’s life, Rumi is a
+          place where design, light, and people have shaped a culture of taste
+          and presence.
         </p>
         <SocialMedia />
       </div>
