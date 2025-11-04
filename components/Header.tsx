@@ -43,7 +43,10 @@ export const Header = () => {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 w-full z-999 bg-background/80 border-b backdrop-blur">
+    <div
+      className="fixed top-0 left-0 right-0 z-50 border-b border-gray-200 bg-background/80 backdrop-blur 
+  dark:border-[#2b2c23] dark:bg-gray-800/80"
+    >
       <header className="max-w-7xl flex items-center justify-between px-6 py-3 md:py-4 mx-auto w-full">
         <Navigation.Menu />
 
@@ -60,7 +63,7 @@ export const Header = () => {
           >
             <Button
               variant={"outline"}
-              className="rounded-full w-full flex items-center max-lg:hidden"
+              className="rounded-full w-full flex items-center"
             >
               To Jahangir
               <ExternalLink />
@@ -70,7 +73,7 @@ export const Header = () => {
           <Button
             id="openMenu"
             size={"icon"}
-            className="md:hidden rounded-full"
+            className="lg:hidden rounded-full"
             onClick={() => setIsOpen(true)}
           >
             <MenuIcon />

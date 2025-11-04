@@ -1,8 +1,8 @@
 import Image from "next/image";
-import Image3 from "../public/image-rumi-p-1.jpg";
-import Image6 from "../public/image-rumi-p-2.jpg";
-import Image4 from "../public/image-rumi-p-3.jpg";
-import Image5 from "../public/image-rumi-p-4.jpg";
+import ImagePh4 from "../public/images/pt-0.webp";
+import ImagePh1 from "../public/images/pt-1.webp";
+import ImagePh2 from "../public/images/pt-2.webp";
+import ImagePh3 from "../public/images/pt-3.webp";
 import { SVGLine } from "./SVGLine";
 
 export default function SectionAbout() {
@@ -94,22 +94,22 @@ export default function SectionAbout() {
         <div className="grid grid-cols-2 gap-2 mt-8">
           <Image
             className="w-full rounded-lg"
-            src={Image3}
+            src={ImagePh1}
             alt="Rumi Image 1"
           />
           <Image
             className="mt-4 w-full lg:mt-10 rounded-lg"
-            src={Image4}
+            src={ImagePh3}
             alt="Rumi Image 2"
           />
           <Image
             className="-mt-4 w-full lg:-mt-10 rounded-lg"
-            src={Image5}
+            src={ImagePh4}
             alt="Rumi Image 2"
           />
           <Image
             className="w-full rounded-lg"
-            src={Image6}
+            src={ImagePh2}
             alt="Rumi Image 2"
           />
         </div>

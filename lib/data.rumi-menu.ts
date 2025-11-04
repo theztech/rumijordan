@@ -8,78 +8,31 @@ export const rumiMenu: MenuSection[] = [
     label: "Coffee & Comforts",
     illustration: SVGCoffee,
     items: [
+      { name: "Espresso", price: "2.00 JD" },
+      { name: "Doppio", price: "2.50 JD" },
+      { name: "Lungo", price: "2.25 JD" },
+      { name: "Macchiato", price: "2.25 JD" },
+      { name: "Cappuccino", price: "2.75 JD" },
+      { name: "Caffè Latté", price: "3.00 JD" },
+      { name: "Mocha", price: "3.75 JD" },
+      { name: "Americano", price: "2.75 JD" },
+      { name: "Arabic Coffee", price: "3.00 JD" },
+      { name: "Filter Coffee", price: "3.00 JD" },
+      { name: "Hot Chocolate", description: "73% Cocoa", price: "3.50 JD" },
+      { name: "Turmeric Latté", price: "3.75 JD" },
+      { name: "Extras", price: "0.75 JD" },
       {
-        name: "Espresso",
-        price: "2.00",
-        description:
-          "Rich and intense single shot of pure coffee essence, brewed the Italian way.",
+        name: "Flavors",
+        description: "Caramel, Hazelnut, Vanilla",
+        price: "0.75 JD",
       },
       {
-        name: "Doppio",
-        price: "2.50",
-        description:
-          "A double shot of espresso — deeper, stronger, and made for true coffee lovers.",
+        name: "Milk",
+        description: "Almond, Oat, Lactose Free",
+        price: "0.75 JD",
       },
-      {
-        name: "Lungo",
-        price: "2.25",
-        description:
-          "A longer espresso with more water, offering a milder strength yet full aroma.",
-      },
-      {
-        name: "Macchiato",
-        price: "2.25",
-        description:
-          "Espresso marked with a touch of velvety milk foam — bold with a hint of softness.",
-      },
-      {
-        name: "Cappuccino",
-        price: "2.75",
-        description:
-          "Classic harmony of espresso, steamed milk, and smooth foam — perfectly balanced.",
-      },
-      {
-        name: "Caffè Latté",
-        price: "3.00",
-        description:
-          "Smooth and comforting — a shot of espresso blended with creamy steamed milk.",
-      },
-      {
-        name: "Mocha",
-        price: "3.75",
-        description:
-          "Espresso meets rich chocolate and steamed milk — indulgent and full-bodied.",
-      },
-      {
-        name: "Americano",
-        price: "2.75",
-        description:
-          "Espresso softened with hot water for a clean, smooth taste and lighter body.",
-      },
-      {
-        name: "Arabic Coffee",
-        price: "3.00",
-        description:
-          "Traditional Middle Eastern brew with aromatic cardamom and authentic flavor.",
-      },
-      {
-        name: "Filter Coffee",
-        price: "3.00",
-        description:
-          "Slowly brewed and delicately balanced — clean, aromatic, and easy to sip.",
-      },
-      {
-        name: "Hot Chocolate",
-        price: "3.50",
-        description:
-          "Rich 73% cocoa — thick, smooth, and deeply comforting for chocolate lovers.",
-      },
-      {
-        name: "Turmeric Latté",
-        price: "3.75",
-        description:
-          "Golden milk infused with turmeric and spices — warm, earthy, and soothing.",
-      },
+      { name: "Espresso Shot", price: "0.75 JD" },
+      { name: "Honey", price: "0.75 JD" },
     ],
   },
   {
@@ -88,99 +41,58 @@ export const rumiMenu: MenuSection[] = [
     items: [
       {
         name: "Black Tea",
-        price: "3.25",
-        description:
-          "Sage, Mint, or Cinnamon — a bold and familiar comfort cup.",
+        description: "Sage, Mint, Cinnamon",
+        price: "3.25 JD",
       },
-      {
-        name: "Green Tea",
-        price: "3.25",
-        description:
-          "Clean and light with gentle earthy tones — refreshing any time of day.",
-      },
-      {
-        name: "Iraqi Tea",
-        price: "3.25",
-        description:
-          "Strongly brewed black tea — traditional, aromatic, and deep in flavor.",
-      },
-      {
-        name: "Bahraini Tea",
-        price: "3.25",
-        description:
-          "Spiced milk tea with a hint of cardamom and saffron — sweet and fragrant.",
-      },
-      {
-        name: "Iranian Tea",
-        price: "3.25",
-        description:
-          "Elegant blend with rosewater notes — floral and soothing with each sip.",
-      },
-      {
-        name: "Yemeni Tea",
-        price: "3.50",
-        description:
-          "Black tea infused with cardamom and cloves — aromatic and full-bodied.",
-      },
-      {
-        name: "Moroccan Tea",
-        price: "3.25",
-        description:
-          "Green tea with fresh mint — refreshing, aromatic, and perfectly balanced.",
-      },
-      {
-        name: "Rooibos Tea",
-        price: "3.25",
-        description:
-          "Naturally caffeine-free, smooth, and nutty with subtle sweetness.",
-      },
+      { name: "Green Tea", price: "3.25 JD" },
+      { name: "Iraqi Tea", price: "3.25 JD" },
+      { name: "Bahraini Tea", price: "3.25 JD" },
+      { name: "Iranian Tea", price: "3.25 JD" },
+      { name: "Yemeni Tea", price: "3.50 JD" },
+      { name: "Moroccan Tea", price: "3.25 JD" },
+      { name: "Rooibos Tea", price: "3.25 JD" },
       {
         name: "Herbal",
-        price: "2.75",
-        description:
-          "A calming blend of Anise, Chamomile, Mint, and Sage — light and relaxing.",
+        description: "Anise, Chamomile, Mint, Sage",
+        price: "2.75 JD",
       },
       {
         name: "Yellow Daze",
-        price: "3.25",
-        description:
-          "Lemongrass, Chamomile, Anise, and Dried Rose — a bright, soothing infusion.",
+        description: "Lemongrass, Chamomile, Anise, Dried Rose",
+        price: "3.25 JD",
       },
       {
         name: "Purple Petals",
-        price: "3.25",
-        description:
-          "Lemongrass, Lavender, Borage, Dried Rose, and Violet — fragrant and floral.",
+        description: "Lemongrass, Lavender, Borage, Dried Rose, Violet Flower",
+        price: "3.25 JD",
       },
       {
         name: "Julnar",
-        price: "3.25",
-        description:
-          "Pomegranate Flower, Dried Rose, Lavender, and Hibiscus — vibrant and tart.",
+        description: "Pomegranate Flower, Dried Rose, Lavender, Hibiscus",
+        price: "3.25 JD",
       },
     ],
   },
   {
     label: "Cold Drinks",
-
     items: [
-      { name: "Iced Latté", price: "3.75" },
-      { name: "Espresso Freddo", price: "3.25" },
-      { name: "Cold Brew Coffee", price: "3.50" },
-      { name: "Almond with Date & Milk", price: "3.75" },
-      { name: "Orange Juice", price: "3.50" },
-      { name: "Carrot Juice", price: "3.50" },
-      { name: "Beetroot Carrot Juice", price: "3.75" },
-      { name: "Orange Carrot Juice", price: "3.75" },
-      { name: "Green Apple Juice", price: "3.75" },
-      { name: "Lemon Juice", price: "3.75" },
-      { name: "Lumi Ice Tea", price: "3.00" },
-      { name: "Citrus Ice Tea", price: "3.25" },
-      { name: "Saffron Ice Tea", price: "3.25" },
-      { name: "Hibiscus Ice Tea", price: "3.00" },
-      { name: "Watermelon Juice", price: "3.50" },
-      { name: "Sparkling Water", price: "1.75" },
-      { name: "Still Water", price: "0.75" },
+      { name: "Iced Latté", price: "3.75 JD" },
+      { name: "Espresso Freddo", price: "3.25 JD" },
+      { name: "Cold Brew Coffee", price: "3.50 JD" },
+      { name: "Almond with Date & Milk", price: "3.75 JD" },
+      { name: "Orange Juice", price: "3.50 JD" },
+      { name: "Carrot Juice", price: "3.50 JD" },
+      { name: "Beetroot Carrot Juice", price: "3.75 JD" },
+      { name: "Orange Carrot Juice", price: "3.75 JD" },
+      { name: "Green Apple Juice", price: "3.75 JD" },
+      { name: "Lemon Juice", price: "3.75 JD" },
+      { name: "Lumi Ice Tea", price: "3.00 JD" },
+      { name: "Citrus Ice Tea", price: "3.25 JD" },
+      { name: "Saffron Ice Tea", price: "3.25 JD" },
+      { name: "Hibiscus Ice Tea", price: "3.00 JD" },
+      { name: "Watermelon Juice", price: "3.50 JD" },
+      { name: "Sparkling Water", price: "1.75 JD" },
+      { name: "Still Water", price: "0.75 JD" },
     ],
   },
   {
@@ -188,22 +100,22 @@ export const rumiMenu: MenuSection[] = [
     illustration: SVGDesserts,
     illustrationPos: "end",
     items: [
-      { name: "Tiramisu", price: "3.50" },
-      { name: "Affogato", price: "3.25" },
-      { name: "Banana Bread", price: "3.50" },
-      { name: "Chocolate Brownie", price: "2.25" },
-      { name: "Chocolate Brownie with Ice Cream", price: "3.50" },
-      { name: "Orange Cake", price: "2.75" },
-      { name: "Rose Cake with Saffron", price: "2.75" },
-      { name: "Cardamom Cake", price: "2.50" },
-      { name: "Apple Cake", price: "3.25" },
-      { name: "Lemon Cake", price: "3.25" },
-      { name: "Fig Cake", price: "2.75" },
-      { name: "Carrot Cake", price: "2.75" },
-      { name: "Tahini Cake", price: "3.00" },
-      { name: "Vanilla Cake", price: "2.50" },
-      { name: "Date Cake", price: "3.25" },
-      { name: "Chocolate Beetroot Cake", price: "3.50" },
+      { name: "Tiramisu", price: "3.50 JD" },
+      { name: "Affogato", price: "3.25 JD" },
+      { name: "Banana Bread", price: "3.50 JD" },
+      { name: "Chocolate Brownie", price: "2.25 JD" },
+      { name: "Chocolate Brownie with Ice Cream", price: "3.50 JD" },
+      { name: "Orange Cake", price: "2.75 JD" },
+      { name: "Rose Cake with Saffron", price: "2.75 JD" },
+      { name: "Cardamom Cake", price: "2.50 JD" },
+      { name: "Apple Cake", price: "3.25 JD" },
+      { name: "Lemon Cake", price: "3.25 JD" },
+      { name: "Fig Cake", price: "2.75 JD" },
+      { name: "Carrot Cake", price: "2.75 JD" },
+      { name: "Tahini Cake", price: "3.00 JD" },
+      { name: "Vanilla Cake", price: "2.50 JD" },
+      { name: "Date Cake", price: "3.25 JD" },
+      { name: "Chocolate Beetroot Cake", price: "3.50 JD" },
     ],
   },
 ];

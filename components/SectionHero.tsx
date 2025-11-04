@@ -1,11 +1,12 @@
 "use client";
 import { scrollToSection } from "@/lib/utils";
 import Link from "next/link";
+import { Button } from "./ui/button";
 
 export default function SectionHero() {
   return (
     <>
-      <section className="flex flex-col items-center py-24 md:py-48 text-center text-sm text-white max-md:px-2 bg-[url('/image-hero-darken.webp')] bg-cover bg-center relative">
+      <section className="flex flex-col items-center py-24 md:py-42 text-center text-sm text-white max-md:px-2 bg-[url('/images/image-hero-darken.webp')] bg-cover bg-center relative">
         <div className="flex flex-wrap items-center justify-center gap-1 p-1.5 mt-24 md:mt-28 rounded-full border border-slate-400 text-xs bg-amber-50">
           <p className="text-rumi-500 font-bold text-md">
             10+ Years of Taste &amp; Community
@@ -20,16 +21,35 @@ export default function SectionHero() {
           gathers for good coffee, tea, and connection.
         </p>
 
-        <div className="flex gap-2 ">
+        <div className="flex gap-2 mt-8">
+          <div className="flex">
+            <Button
+              onClick={() => scrollToSection("about")}
+              className="rounded-full w-full flex items-center font-extrabold uppercase text-md"
+              size={"xlg"}
+            >
+              Our Story
+            </Button>
+          </div>
+
+          <Link className="" href="/deli">
+            <Button
+              variant={"outline"}
+              className="rounded-full w-full flex items-center font-extrabold uppercase text-md text-slate-700 dark:text-foreground"
+              size={"xlg"}
+            >
+              Rumi Deli
+            </Button>
+          </Link>
           <button
             onClick={() => scrollToSection("about")}
-            className="uppercase cursor-pointer bg-rumi-500 text-rumi-50 hover:bg-rumi-700 text-nowrap px-8 md:px-10 h-12 mr-2 rounded-full font-extrabold transition mt-8"
+            className="uppercase hidden cursor-pointer bg-rumi-500 text-rumi-50 hover:bg-rumi-700 text-nowrap px-8 md:px-10 h-12 mr-2 rounded-full font-extrabold transition"
           >
             Our Story
           </button>
-          <Link href="/menu">
-            <button className="uppercase cursor-pointer bg-white text-slate-800 hover:bg-gray-300 text-nowrap px-8 md:px-10 h-12 mr-2 rounded-full font-extrabold transition mt-8">
-              Our Menu
+          <Link href="/deli">
+            <button className="hidden uppercase cursor-pointer bg-white text-slate-800 hover:bg-gray-300 text-nowrap px-8 md:px-10 h-12 mr-2 rounded-full font-extrabold transition">
+              Rumi Deli
             </button>
           </Link>
         </div>

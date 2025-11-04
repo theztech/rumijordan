@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import ImageHero1 from "../../public/deli/image-hero-1.jpg";
-import ImageHero3 from "../../public/deli/image-hero-5.jpg";
+import ImageHero1 from "../../public/images/image-p-deli-1.webp";
+import ImageHero2 from "../../public/images/image-p-deli.webp";
 import { SVGLine } from "../SVGLine";
 import { Button } from "../ui/button";
 
@@ -78,7 +78,7 @@ export default function SectionHeroDeli() {
           />
           <Image
             className="mt-4 w-full lg:mt-10 rounded-lg"
-            src={ImageHero3}
+            src={ImageHero2}
             alt="Rumi Deli Image - 2"
           />
         </div>

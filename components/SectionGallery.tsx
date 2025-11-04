@@ -1,13 +1,17 @@
 import Image from "next/image";
 import { SVGLine } from "./SVGLine";
 
-import Image1 from "../public/image-hero-1.jpg";
-import Image2 from "../public/image-rumi-2.jpg";
+import ImageGallery1 from "../public/images/g-1.webp";
+import ImageGallery2 from "../public/images/g-4.webp";
+import ImageGallery3 from "../public/images/g-3.webp";
+import ImageGallery4 from "../public/images/g-2.webp";
+import ImageGallery5 from "../public/images/g-5.webp";
 
-import ImageP1 from "../public/image-rumi-p-1.jpg";
-import ImageP4 from "../public/image-rumi-p-2.jpg";
-import ImageP2 from "../public/image-rumi-p-3.jpg";
-import ImageP3 from "../public/image-rumi-p-4.jpg";
+import ImageGalleryP1 from "../public/images/g-p-1.webp";
+import ImageGalleryP2 from "../public/images/g-p-2.webp";
+import ImageGalleryP3 from "../public/images/g-p-3.webp";
+import ImageGalleryP4 from "../public/images/g-p-4.webp";
+import ImageGalleryP5 from "../public/images/g-p-5.webp";
 
 export default function SectionGallery() {
   return (
@@ -30,47 +34,41 @@ export default function SectionGallery() {
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-16">
           {/* The style square - and 2 portraits */}
           <div>
-            <Image src={Image1} alt="TODO" />
+            <Image src={ImageGallery1} alt="TODO" />
           </div>
           <div className="row-span-2">
-            <Image src={ImageP1} alt="" />
+            <Image src={ImageGalleryP1} alt="" />
           </div>
           <div className="row-span-2">
-            <Image src={ImageP2} alt="" />
+            <Image src={ImageGalleryP2} alt="" />
           </div>
 
           {/* The style square - and 2 portraits */}
           <div>
-            <Image src={Image2} alt="" />
+            <Image src={ImageGallery2} alt="" />
           </div>
           <div className="row-span-2">
-            <Image src={ImageP3} alt="" />
+            <Image src={ImageGalleryP3} alt="" />
           </div>
           <div className="row-span-2">
-            <Image src={ImageP4} alt="" />
+            <Image src={ImageGalleryP4} alt="" />
           </div>
 
           {/* The style square - and 2 portraits */}
 
           <div>
-            <Image src={Image1} alt="" />
+            <Image src={ImageGallery3} alt="" />
           </div>
           <div className="row-span-2">
-            <Image src={ImageP3} alt="" />
-          </div>
-          <div className="row-span-2">
-            <Image src={ImageP1} alt="" />
+            <Image src={ImageGalleryP5} alt="" />
           </div>
 
           {/* End with two squares */}
           <div>
-            <Image src={Image2} alt="" />
+            <Image src={ImageGallery4} alt="" />
           </div>
           <div>
-            <Image src={Image1} alt="" />
-          </div>
-          <div>
-            <Image src={Image2} alt="" />
+            <Image src={ImageGallery5} alt="" />
           </div>
         </div>
       </div>

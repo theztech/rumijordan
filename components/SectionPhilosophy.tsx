@@ -1,6 +1,6 @@
 import { Armchair, Coffee, HeartHandshake, TreePalm } from "lucide-react";
 import Image from "next/image";
-import Image3 from "../public/image-rumi-p-1.jpg";
+import ImagePortrait from "../public/images/image-rumi-p-p.webp";
 import { SVGLine } from "./SVGLine";
 
 const philosophies = [
@@ -35,7 +35,11 @@ export default function SectionPhilosophy() {
     <section className=" dark:bg-gray-900 dotted-bg" id="philosophy">
       <div className="gap-16 items-center py-8 px-4 mx-auto max-w-7xl lg:grid lg:grid-cols-2 lg:py-16 lg:px-6">
         <div className="mt-8 max-lg:hidden">
-          <Image className="w-full rounded-lg" src={Image3} alt="TODO" />
+          <Image
+            className="w-full rounded-lg"
+            src={ImagePortrait}
+            alt="Rumi Interior Counter"
+          />
         </div>
 
         <div className="sm:text-lg dark:text-gray-400">

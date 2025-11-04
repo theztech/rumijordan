@@ -9,6 +9,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import SVGIllustrationMenu from "../../public/rumi-menu/svg-group-menu.svg";
 import { rumiDeliMenu } from "@/lib/data.deli-menu";
+import { Clock } from "lucide-react";
 
 export default function OurMenu() {
   const defaultValue = slug(rumiMenu[0].label);
@@ -23,7 +24,7 @@ export default function OurMenu() {
   };
 
   return (
-    <section className="bg-rumi-50 dark:bg-gray-900 pt-24 dotted-bg border">
+    <section className="bg-rumi-50 dark:bg-gray-900 pt-24 dotted-bg border pb-16">
       <div className="items-center py-8 px-4 mx-auto max-w-5xl grid lg:grid-cols-2 lg:gap-16 lg:py-16 lg:px-6">
         <div className="max-w-[50%] lg:max-w-[75%] mx-auto">
           <Image src={SVGIllustrationMenu} alt="SVG Illustration for Menu" />
@@ -50,7 +51,7 @@ export default function OurMenu() {
       </div>
 
       <main
-        className="max-w-7xl lg:px-6 px-0 mx-6 md:mx-auto bg-rumi-100 dark:bg-gray-900 lg:py-8 border rounded-2xl mb-16"
+        className="max-w-7xl lg:px-6 px-0 mx-6 md:mx-auto bg-rumi-100 dark:bg-gray-900 lg:py-8 border rounded-2xl"
         id="menu-section"
       >
         <Tabs
@@ -154,7 +155,7 @@ export default function OurMenu() {
                       </h3>
                       <div className="flex-1 border-t border-dotted border-rumi-800 dark:border-rumi-50 translate-y-1" />
                       <div className="text-md font-extrabold text-rumi-900 dark:text-rumi-50 tabular-nums">
-                        {item.price} JD
+                        {item.price}
                       </div>
                     </div>
 
@@ -170,6 +171,24 @@ export default function OurMenu() {
           ))}
         </Tabs>
       </main>
+
+      <footer className="mx-auto max-w-3xl text-center text-sm text-primary-800/70 dark:text-primary-100/60 space-y-3 mt-4">
+        <p>WHOLE CAKE ORDERS AVAILABLE WITH 24-HOUR NOTICE. ASK OUR TEAM</p>
+
+        <div className="bg-rumi-100/60 border border-rumi-500 dotted-bg py-4 rounded-full dark:bg-gray-900">
+          <p className="uppercase font-semibold text-primary-900 dark:text-primary-200 tracking-wide flex items-center justify-center gap-1.5">
+            <Clock className="h-3.5 w-3.5 opacity-80" />
+            Opening Hours
+          </p>
+          <ul className="mt-2 space-y-1">
+            <li>Saturday - Thursday: 7:00 AM - 11:30 PM</li>
+            <li>Friday: 7:00 AM - prayer time</li>
+            <li className="italic text-primary-900/80 dark:text-primary-300">
+              Friday: after prayer – 11:30 pm
+            </li>
+          </ul>
+        </div>
+      </footer>
     </section>
   );
 }
