@@ -26,11 +26,16 @@ export default function SectionHeroDeli() {
             </p>
 
             <p>
-              Here we bake our <strong className="text-rumi-900">breads</strong>
+              Here we bake our{" "}
+              <strong className="text-rumi-900 dark:text-rumi-100">
+                breads
+              </strong>
               , prepare{" "}
-              <strong className="text-rumi-900">sourdough manaqeesh</strong>,
-              and{" "}
-              <strong className="text-rumi-900">
+              <strong className="text-rumi-900 dark:text-rumi-100">
+                sourdough manaqeesh
+              </strong>
+              , and{" "}
+              <strong className="text-rumi-900 dark:text-rumi-100">
                 develop recipes that connect technique with taste
               </strong>
               . We work with local and imported wheat, natural starters, and
@@ -39,10 +44,19 @@ export default function SectionHeroDeli() {
             </p>
             <p>
               Our shelves carry flavors such as{" "}
-              <strong className="text-rumi-900">zaatar</strong>,{" "}
-              <strong className="text-rumi-900">local white cheese</strong>,
-              <strong className="text-rumi-900">halva</strong>, and{" "}
-              <strong className="text-rumi-900">
+              <strong className="text-rumi-900 dark:text-rumi-100">
+                zaatar
+              </strong>
+              ,{" "}
+              <strong className="text-rumi-900 dark:text-rumi-100">
+                local white cheese
+              </strong>
+              ,
+              <strong className="text-rumi-900 dark:text-rumi-100">
+                halva
+              </strong>
+              , and{" "}
+              <strong className="text-rumi-900 dark:text-rumi-100">
                 condiments made with patience and care
               </strong>
               . Each item tells a story about ingredients and about the people
