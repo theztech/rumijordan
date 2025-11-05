@@ -188,7 +188,7 @@ export default function OurMenu() {
               <strong>Friday</strong>: 7:00 AM - prayer time
             </li>
             <li className="italic text-primary-900/80 dark:text-primary-300">
-              <strong>Friday</strong>: after friday's prayer – 11:30 pm
+              <strong>Friday</strong>: after friday&apos;s prayer – 11:30 pm
             </li>
           </ul>
         </div>
