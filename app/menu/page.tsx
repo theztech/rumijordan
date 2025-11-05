@@ -181,10 +181,14 @@ export default function OurMenu() {
             Opening Hours
           </p>
           <ul className="mt-2 space-y-1">
-            <li>Saturday - Thursday: 7:00 AM - 11:30 PM</li>
-            <li>Friday: 7:00 AM - prayer time</li>
+            <li>
+              <strong>Saturday - Thursday</strong> : 7:00 AM - 11:30 PM
+            </li>
+            <li>
+              <strong>Friday</strong>: 7:00 AM - prayer time
+            </li>
             <li className="italic text-primary-900/80 dark:text-primary-300">
-              Friday: after prayer – 11:30 pm
+              <strong>Friday</strong>: after friday's prayer – 11:30 pm
             </li>
           </ul>
         </div>

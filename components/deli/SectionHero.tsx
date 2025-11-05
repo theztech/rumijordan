@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import ImageHero1 from "../../public/images/image-p-deli-1.webp";
-import ImageHero2 from "../../public/images/image-p-deli.webp";
+import ImageHero1 from "../../public/deli/image-p-deli.webp";
+import ImageHero2 from "../../public/deli/image-p-deli-1.webp";
 import { SVGLine } from "../SVGLine";
 import { Button } from "../ui/button";
 
