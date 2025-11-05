@@ -93,7 +93,7 @@ export default function SectionConnect() {
               <ul className="list-disc list-inside text-sm">
                 <li>Saturday - Thursday: 7:00 AM - 11:30 PM</li>
                 <li>Friday: 7:00 AM - prayer time</li>
-                <li>Friday: after friday&apos;s prayer – 11:30 pm</li>
+                <li>Friday: after Friday&apos;s prayer – 11:30 pm</li>
               </ul>
             </ConnectBox>
 
