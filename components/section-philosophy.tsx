@@ -38,11 +38,11 @@ export function SectionOurPhilosophy() {
   return (
     <section
       id="philosophy"
-      aria-labelledby="philosophy-heading"
+      aria-labelledby="philosophy-title"
       className={cn(
         "relative overflow-hidden",
         // slightly deeper + warmer than Our Story
-        "bg-primary-100/80 dark:bg-background",
+        "bg-primary-200/80 dark:bg-background",
         "border-t border-primary-100/80 dark:border-primary-800"
       )}
     >
@@ -58,7 +58,10 @@ export function SectionOurPhilosophy() {
           viewport={{ once: true, amount: 0.3 }}
           className="max-w-3xl mx-auto text-center"
         >
-          <p className="eyebrow inline-flex items-center justify-center gap-2">
+          <p
+            id="philosophy-title"
+            className="eyebrow inline-flex items-center justify-center gap-2"
+          >
             Our Philosophy <SVGLine />
           </p>
 
@@ -126,7 +129,7 @@ export function SectionOurPhilosophy() {
                       </div>
 
                       {/* Text block */}
-                      <div className="rounded-2xl border border-primary-100/70 bg-white/95 p-5 shadow-sm backdrop-blur-sm transition-transform hover:-translate-y-0.5 hover:shadow-md dark:border-primary-800 dark:bg-primary-900/80">
+                      <div className="rounded-2xl border border-primary-100/70 bg-primary-50 p-5 shadow-sm backdrop-blur-sm transition-transform hover:-translate-y-0.5 hover:shadow-md dark:border-primary-800 dark:bg-primary-900/80">
                         <h3 className="text-base font-semibold tracking-tight text-gray-900 dark:text-primary-50 md:text-lg">
                           {item.label}
                         </h3>
