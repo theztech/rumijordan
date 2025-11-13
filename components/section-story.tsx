@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
-import { motion } from "framer-motion";
-import { SVGLine } from "./svg-line";
 import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
+import Image from "next/image";
+import { SVGLine } from "./svg-line";
 
 const baseStoryImages = [
   {
@@ -39,7 +39,7 @@ export function SectionOurStory() {
         "bg-dotted"
       )}
     >
-      <div className="container-inner relative py-16 md:py-24">
+      <div className="container-inner relative py-14 md:py-20">
         {/* header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}

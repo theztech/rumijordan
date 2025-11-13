@@ -22,7 +22,7 @@ export default function SectionHero() {
             alt="Rumi Cafe - Hero Image"
             fill
             priority
-            className="object-cover brightness-[0.9] contrast-[1.05] saturate-[1.2] hue-rotate-[5deg] transition-transform duration-700 ease-out group-hover:scale-102"
+            className="object-cover brightness-[0.9] contrast-[1.05] saturate-[2] hue-rotate-[5deg] transition-transform duration-700 ease-out group-hover:scale-102"
           />
         </motion.div>
         <div className="absolute inset-0 bg-black/55 mix-blend-multiply transition-opacity duration-700 group-hover:opacity-80 h-full m-0" />
@@ -31,9 +31,9 @@ export default function SectionHero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 0.6 }}
-          className="relative z-10 w-fit rounded-full bg-primary-500/90 px-3 py-1 mx-auto"
+          className="relative z-10 w-fit rounded-full bg-primary-50 px-3 py-1 mx-auto"
         >
-          <p className="text-primary-50 font-medium text-sm">
+          <p className="text-primary-500 font-bold text-sm">
             10+ Years of Taste &amp; Community
           </p>
         </motion.div>
@@ -42,7 +42,7 @@ export default function SectionHero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.8 }}
-          className="text-[45px]/[52px] md:text-7xl/[75px] max-w-5xl relative text-center font-berkshire"
+          className="text-[45px]/[52px] md:text-7xl/[75px] max-w-4xl relative text-center font-berkshire"
         >
           Mediterranean calm in the heart of the city
         </motion.h1>
