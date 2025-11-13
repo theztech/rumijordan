@@ -18,7 +18,7 @@ const galleryItems = [
   { src: "/images/image-pt-10.webp", variant: "portrait" },
 ];
 
-export function SectionGallery() {
+export default function SectionGallery() {
   return (
     <section
       id="gallery"
@@ -29,7 +29,6 @@ export function SectionGallery() {
         "border-t border-primary-100/80 dark:border-primary-900"
       )}
     >
-      {/* Soft top bleed from Philosophy */}
       <div
         aria-hidden="true"
         className={cn(

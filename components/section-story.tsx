@@ -8,19 +8,16 @@ import { SVGLine } from "./svg-line";
 const baseStoryImages = [
   {
     src: "/images/image-pt-1.webp",
-    alt: "Rumi Café — quiet corner in Jabal Al-Lweibdeh.",
-  },
-  {
-    src: "/images/image-pt-2.webp",
-    alt: "Warm gathering inside Rumi Café.",
   },
   {
     src: "/images/image-pt-3.webp",
-    alt: "Street-side view near Rumi Café.",
   },
   {
+    src: "/images/image-pt-2.webp",
+  },
+
+  {
     src: "/images/image-pt-4.webp",
-    alt: "Another daily moment at Rumi Café.",
   },
 ];
 
@@ -28,7 +25,7 @@ const shuffledStoryImages = [...baseStoryImages].sort(
   () => Math.random() - 0.5
 );
 
-export function SectionOurStory() {
+export default function SectionOurStory() {
   return (
     <section
       id="our-story"
@@ -215,7 +212,7 @@ export function SectionOurStory() {
                   >
                     <Image
                       src={img.src}
-                      alt={img.alt}
+                      alt={""}
                       width={600}
                       height={900}
                       className={cn(
@@ -237,7 +234,7 @@ export function SectionOurStory() {
                   >
                     <Image
                       src={img.src}
-                      alt={img.alt}
+                      alt=""
                       width={600}
                       height={900}
                       className={cn(

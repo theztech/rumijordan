@@ -34,7 +34,7 @@ const philosophies = [
   },
 ];
 
-export function SectionOurPhilosophy() {
+export default function SectionOurPhilosophy() {
   return (
     <section
       id="philosophy"
