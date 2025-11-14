@@ -1,23 +1,20 @@
 "use client";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { MenuSection, MenuTab } from "@/lib/data.menus";
-
+import { RumiMenuSection } from "@/lib/get-menu";
 import { cn } from "@/lib/utils";
 import { Clock, Plus } from "lucide-react";
 import * as React from "react";
-import { Badge } from "./ui/badge";
 import { Divider } from "./subtle-divider";
+import { Badge } from "./ui/badge";
 
 export default function TheMenuTabs({
-  menuTabs,
   menuSections,
 }: {
-  menuTabs: MenuTab[];
-  menuSections: MenuSection[];
+  menuSections: RumiMenuSection[];
 }) {
   const [currentValue, setCurrentValue] = React.useState<string>(
-    menuTabs[0].value
+    menuSections[0].id
   );
 
   const tabsRef = React.useRef<HTMLDivElement | null>(null);
@@ -79,13 +76,13 @@ export default function TheMenuTabs({
                 "rounded-full px-2 py-1.5 shadow-inner"
               )}
             >
-              {menuTabs.map((tab) => (
+              {menuSections.map((tab) => (
                 <TabsTrigger
-                  key={tab.value}
-                  value={tab.value}
+                  key={tab.id}
+                  value={tab.id}
                   className={tabTriggerClass}
                 >
-                  {tab.label}
+                  {tab.title}
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -94,15 +91,11 @@ export default function TheMenuTabs({
       </div>
 
       {/* Content */}
-      {menuTabs.map((tab) => {
-        const section = menuSections.find((s) => s.label === tab.sectionLabel);
-
-        if (!section) return null;
-
+      {menuSections.map((section) => {
         return (
           <TabsContent
-            key={tab.value}
-            value={tab.value}
+            key={section.id}
+            value={section.id}
             className="py-8 container-inner w-full group"
           >
             <div
@@ -114,38 +107,28 @@ export default function TheMenuTabs({
                 "border hover:border-primary transition-colors duration-300"
               )}
             >
-              <div
-                aria-hidden="true"
-                className={cn(
-                  "pointer-events-none absolute inset-0 z-0 flex transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)]",
-                  section.illustrationPos === "end"
-                    ? "justify-end"
-                    : "justify-start",
-                  "items-end md:items-start",
-                  // hover animation
-                  "group-hover:translate-y-[25px] group-hover:scale-[1.03] group-hover:opacity-90"
-                )}
-              >
+              <div className="relative w-full flex justify-center">
                 {!!section.illustration && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={section.illustration}
+                    src={`/images/illustrations/${section.illustration}.svg`}
                     alt=""
+                    aria-hidden="true"
                     className={cn(
-                      "select-none",
-                      "opacity-15 transition-all duration-700 ease-[cubic-bezier(.16,1,.3,1)]",
-                      "mix-blend-multiply dark:mix-blend-overlay",
-                      "max-w-[600px] md:max-w-[50%]", // fixed your wrong max-w class
-                      "w-[75%] md:w-[50%]",
-                      "mask-[radial-gradient(circle_at_center,black_65%,transparent_85%)]"
+                      "absolute inset-0 mx-auto",
+                      "w-3/4 md:w-1/2",
+                      "opacity-15 z-10",
+                      "pointer-events-none select-none",
+                      "object-contain"
                     )}
                   />
                 )}
-              </div>
 
-              <h2 className="text-2xl md:text-4xl font-bold uppercase tracking-widest text-primary-500 w-full text-center">
-                {section.label}
-              </h2>
+                {/* title */}
+                <h2 className="text-2xl md:text-4xl font-bold uppercase tracking-widest text-primary-500 text-center">
+                  {section.title}
+                </h2>
+              </div>
 
               {section.items.map((item) => (
                 <div

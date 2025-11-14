@@ -21,7 +21,6 @@ export default function HeaderDeli() {
     const sections = Array.from(
       document.querySelectorAll<HTMLElement>("section[id]")
     );
-    console.log(sections);
     if (!sections.length) return;
 
     const observer = new IntersectionObserver(

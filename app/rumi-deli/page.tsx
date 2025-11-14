@@ -1,3 +1,4 @@
+import { getRemoteMenu } from "@/lib/get-menu";
 import { Metadata } from "next";
 import SectionRumiDeliHero from "./_components/section-deli-hero";
 import SectionOurDeliStory from "./_components/section-deli-story";
@@ -39,12 +40,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RumiDeliHome() {
+export default async function RumiDeliHome() {
+  const { sections } = await getRemoteMenu(process.env.DELI_SHEET_CSV_URL!);
+
   return (
     <>
       <SectionRumiDeliHero />
       <SectionOurDeliStory />
-      <TheDeliMenu />
+      <TheDeliMenu menuSections={sections} />
     </>
   );
 }

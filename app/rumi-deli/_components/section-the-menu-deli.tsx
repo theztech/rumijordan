@@ -2,11 +2,16 @@
 
 import { SVGLine } from "@/components/svg-line";
 import TheMenuTabs from "@/components/the-menu-tabs";
-import { DELI_MENU_SECTIONS, DELI_MENU_TABS } from "@/lib/data.menus";
+import { RumiMenuSection } from "@/lib/get-menu";
+
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
-export default function TheDeliMenu() {
+export default function TheDeliMenu({
+  menuSections,
+}: {
+  menuSections: RumiMenuSection[];
+}) {
   return (
     <section
       id="deli-menu"
@@ -63,10 +68,7 @@ export default function TheDeliMenu() {
           </div>
         </motion.div>
       </div>
-      <TheMenuTabs
-        menuSections={DELI_MENU_SECTIONS}
-        menuTabs={DELI_MENU_TABS}
-      />
+      <TheMenuTabs menuSections={menuSections} />
     </section>
   );
 }

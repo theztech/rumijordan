@@ -1,11 +1,16 @@
 "use client";
 import { SVGLine } from "@/components/svg-line";
 import TheMenuTabs from "@/components/the-menu-tabs";
-import { ALL_MENU_SECTIONS, ALL_MENU_TABS } from "@/lib/data.menus";
+import { RumiMenuSection } from "@/lib/get-menu";
+
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 
-export default function SectionRumiMenu() {
+export default function SectionRumiMenu({
+  menuSections,
+}: {
+  menuSections: RumiMenuSection[];
+}) {
   return (
     <section
       id="our-menu"
@@ -62,7 +67,7 @@ export default function SectionRumiMenu() {
           </div>
         </motion.div>
       </div>
-      <TheMenuTabs menuSections={ALL_MENU_SECTIONS} menuTabs={ALL_MENU_TABS} />
+      <TheMenuTabs menuSections={menuSections} />
     </section>
   );
 }
