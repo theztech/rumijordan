@@ -1,8 +1,8 @@
 {
   "name": "rumijordan",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Official website for Rumi Café — a neighborhood space in Jabal Al Lweibdeh",
+  "description": "Official website for Rumi Café & Deli — a neighborhood space in Jabal Al Lweibdeh",
   "author": {
     "name": "Omar Zeidan",
     "email": "iam.omarzeidan@gmail.com",
@@ -19,6 +19,7 @@
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-label": "^2.1.7",
     "@radix-ui/react-slot": "^1.2.3",
+    "@radix-ui/react-tabs": "^1.1.13",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.23.24",

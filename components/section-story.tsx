@@ -67,7 +67,7 @@ export default function SectionOurStory() {
         {/* layout */}
         <div
           className={cn(
-            "mt-12 max-w-6xl mx-auto",
+            "mt-12 max-w-7xl mx-auto",
             "grid gap-12",
             "lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]"
           )}

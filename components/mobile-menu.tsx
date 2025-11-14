@@ -115,17 +115,15 @@ export default function MobileMenu({ activeId, pathname }: Props) {
             className="mt-4"
           >
             <SheetClose asChild>
-              <Link href="/menu">
-                <Button className="rounded-xl w-full flex items-center">
-                  Explore Our Menu
-                </Button>
-              </Link>
+              <Button asChild className="rounded-xl w-full flex items-center">
+                <Link href="/rumi-deli">Explore Rumi Deli</Link>
+              </Button>
             </SheetClose>
           </motion.div>
 
           {/* Tiny footnote */}
           <p className="mt-3 text-xs text-primary-700">
-            Clay-oven pizza • Fresh pasta • Seasonal salads
+            Specialty coffee • Fine tea • Fresh mornings
           </p>
         </nav>
       </SheetContent>

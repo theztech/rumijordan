@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import MobileMenu from "./mobile-menu";
 import { NavLink } from "./nav-item";
+import { ArrowRight } from "lucide-react";
 
 export default function Header() {
   const pathname = usePathname();
@@ -90,11 +91,13 @@ dark:border-[#3a2a1f] dark:bg-[#1b140d]/80"
 
         {/* Right Side with mobile menu */}
         <div className="flex items-center space-x-4">
-          <Button asChild className="w-full flex items-center">
-            <Link className="hidden md:flex max-w-fit" href="/menu">
-              Explore Our Menu
+          <Button asChild variant="default" className="hidden md:inline-flex">
+            <Link href="/rumi-deli">
+              Explore Rumi Deli
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
+
           <ThemeToggle />
           <MobileMenu activeId={activeId} pathname={pathname} />
         </div>

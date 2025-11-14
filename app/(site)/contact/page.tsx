@@ -6,7 +6,7 @@ import ContactForm from "./_components/contact-form";
 export const metadata: Metadata = {
   title: "Contact Us - Rumi Cafe",
   description:
-    "Reach out to Rumi Café in Jabal Al Lweibdeh, Amman. Find our location, working hours, and ways to connect with our team",
+    "Reach out to Rumi Café in Jabal Al Lweibdeh, Amman. Find our location, working hours, and ways to connect with our team and we are ahappy to reply.",
   openGraph: {
     title: "Contact Us - Rumi Café",
     description:

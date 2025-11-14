@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
+import { Divider } from "./subtle-divider";
 import { SVGBarista } from "./svg-barista";
 import { SVGLine } from "./svg-line";
 
@@ -36,7 +37,7 @@ export default function SectionConnect() {
           </p>
 
           <h2 id="connect-heading" className="section-heading">
-            We’re happy to hear from you
+            We&apos;re happy to hear from you
           </h2>
 
           <p className="section-description mx-auto">
@@ -154,14 +155,13 @@ export default function SectionConnect() {
               </div>
             </div>
 
-            {/* Divider */}
-            <div className="my-7 h-px w-full bg-linear-to-r from-transparent via-primary-200/80 to-transparent dark:via-primary-700/80" />
+            <Divider />
 
             {/* CTA row */}
             <div className="flex flex-col items-center gap-4 text-center md:flex-row md:justify-between md:text-left">
               <p className="text-sm md:text-[15px] text-primary-800/90 dark:text-primary-100/80">
-                Questions, feedback, or just a hello, we’re always glad to hear
-                from you.
+                Questions, feedback, or just a hello, we&apos;re always glad to
+                hear from you.
               </p>
 
               <Button asChild className="rounded-full px-6">

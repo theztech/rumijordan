@@ -3,8 +3,6 @@ import type { Metadata } from "next";
 import { Berkshire_Swash } from "next/font/google";
 import localFont from "next/font/local";
 
-import Footer from "@/components/site-footer";
-import Header from "@/components/site-header";
 import "./globals.css";
 
 const rumiFont = localFont({
@@ -70,9 +68,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Header />
           {children}
-          <Footer />
         </ThemeProvider>
       </body>
     </html>
