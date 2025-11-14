@@ -5,7 +5,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
 
   return [
-    // Main pages
     {
       url: `${baseUrl}/`,
       lastModified,
@@ -16,39 +15,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/contact`,
       lastModified,
       changeFrequency: "yearly",
-      priority: 0.8,
+      priority: 0.7,
     },
     {
-      url: `${baseUrl}/deli`,
+      url: `${baseUrl}/rumi-deli`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.9,
     },
-
-    // Home page anchors (for structure hints)
     {
-      url: `${baseUrl}/#philosophy`,
+      url: `${baseUrl}/menu`,
       lastModified,
-      changeFrequency: "yearly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/#our-story`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/#gallery`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/#connect`,
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.6,
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
   ];
 }
