@@ -41,7 +41,7 @@ export function RumiVideoTile({ className }: { className?: string }) {
         <video
           ref={previewRef}
           className="h-full w-full object-cover transition-all duration-500 group-hover:scale-[1.02]"
-          src="/video/video-rumi-preview.mp4"
+          src="/video/video-rumi-preview-compressed.mp4"
           muted
           loop
           autoPlay
@@ -63,7 +63,7 @@ export function RumiVideoTile({ className }: { className?: string }) {
         <DialogContent className="md:max-w-5xl lg:max-w-7xl border-0 bg-black/90 p-0 rounded-2xl">
           <video
             className="max-h-full max-w-full rounded-2xl"
-            src="/video/video-rumi.mp4"
+            src="/video/video-rumi-compressed.mp4"
             controls
             autoPlay
             playsInline
