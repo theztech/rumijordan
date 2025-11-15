@@ -123,7 +123,7 @@ export default function MobileMenu({ activeId, pathname }: Props) {
 
           {/* Tiny footnote */}
           <p className="mt-3 text-xs text-primary-700">
-            Specialty coffee • Fine tea • Fresh mornings
+            Coffee • Fine tea • Fresh mornings
           </p>
         </nav>
       </SheetContent>
