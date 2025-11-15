@@ -17,8 +17,8 @@ export default function FooterDeli() {
           </Link>
         </div>
         <p className="text-center max-w-xl text-sm font-normal leading-relaxed ">
-          Born in Jabal Al-Lweibdeh, Rumi Deli carries a neighborhood warmth —
-          where bread, bowls, and small-batch jars are made with patience.
+          Rumi Deli is where handcrafted sandwiches, fresh bakes, and everyday
+          flavors are made with care and intention.
         </p>
         <SocialLinks />
       </div>
