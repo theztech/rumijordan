@@ -59,7 +59,7 @@ export default function DeliMobileMenu({ activeId, pathname }: Props) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/logo-rumi-deli.svg"
-                  alt="Rumi Cafe Logo"
+                  alt="Rumi Deli Logo"
                   className="w-32 h-auto"
                 />
               </Link>
