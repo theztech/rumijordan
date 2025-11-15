@@ -54,7 +54,7 @@ export default function DeliMobileMenu({ activeId, pathname }: Props) {
               <Link
                 href="/rumi-deli"
                 className="flex items-center"
-                aria-label="Rumi — Home"
+                aria-label="Rumi Deli — Home"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
