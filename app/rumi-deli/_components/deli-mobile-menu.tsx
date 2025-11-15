@@ -52,7 +52,7 @@ export default function DeliMobileMenu({ activeId, pathname }: Props) {
           <SheetTitle>
             <SheetClose asChild>
               <Link
-                href="/"
+                href="/rumi-deli"
                 className="flex items-center"
                 aria-label="Rumi — Home"
               >
