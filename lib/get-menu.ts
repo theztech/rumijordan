@@ -4,7 +4,7 @@ export type MenuItem = {
   name: string;
   price: string;
   description?: string;
-  badge?: "NEW" | "ADD-ON";
+  badge?: "NEW" | "ADD-ON" | "GLUTEN-FREE";
   isSmaller?: boolean;
   illustration?: string;
 };
@@ -27,7 +27,7 @@ export const revalidate = 1; // 30 days
 
 const Badge = z.preprocess(
   (v) => (typeof v === "string" && v.trim() === "" ? undefined : v),
-  z.enum(["NEW", "ADD-ON"]).optional()
+  z.enum(["NEW", "ADD-ON", "GLUTEN-FREE"]).optional()
 );
 
 /** CSV row schema (validates bad cells gracefully) */

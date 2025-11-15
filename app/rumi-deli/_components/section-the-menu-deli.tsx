@@ -54,14 +54,15 @@ export default function TheDeliMenu({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/illustrations/illustration-deli-group.svg"
+              src="/images/illustrations/deli-menu-illustration.webp"
               alt=""
+              loading="lazy"
+              decoding="async"
               className={cn(
-                "select-none",
-                "opacity-20",
+                "select-none object-contain",
+                "opacity-[0.15]",
                 "mix-blend-multiply dark:mix-blend-overlay",
-                "max-w-[600px] md:max-w-[700px]",
-                "w-[75%] md:w-[50%]",
+                "w-3/4 md:w-1/2 max-w-[700px]",
                 "mask-[radial-gradient(circle_at_center,black_65%,transparent_85%)]"
               )}
             />

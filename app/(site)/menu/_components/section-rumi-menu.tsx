@@ -53,7 +53,7 @@ export default function SectionRumiMenu({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/illustrations/svg-group-menu.svg"
+              src="/images/illustrations/rumi-menu-illustration.webp"
               alt=""
               className={cn(
                 "select-none",

@@ -3,10 +3,10 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RumiMenuSection } from "@/lib/get-menu";
 import { cn } from "@/lib/utils";
-import { Clock, Plus } from "lucide-react";
+import { Clock } from "lucide-react";
 import * as React from "react";
+import MenuItemsList from "./menu-items-list";
 import { Divider } from "./subtle-divider";
-import { Badge } from "./ui/badge";
 
 export default function TheMenuTabs({
   menuSections,
@@ -14,31 +14,36 @@ export default function TheMenuTabs({
   menuSections: RumiMenuSection[];
 }) {
   const [currentValue, setCurrentValue] = React.useState<string>(
-    menuSections[0].id
+    menuSections[0]?.id ?? ""
   );
 
+  // We scroll the whole Tabs root into view when switching sections
   const tabsRef = React.useRef<HTMLDivElement | null>(null);
 
-  const handleTabChange = (value: string) => {
+  const handleTabChange = React.useCallback((value: string) => {
     setCurrentValue(value);
 
     if (!tabsRef.current) return;
 
-    const offset = 85;
-    const top = tabsRef.current.offsetTop - offset;
-
-    window.scrollTo({
-      top,
-      behavior: "smooth",
+    window.requestAnimationFrame(() => {
+      tabsRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
     });
-  };
+  }, []);
+
+  if (!menuSections.length) return null;
+
+  const activeSection =
+    menuSections.find((s) => s.id === currentValue) ?? menuSections[0];
 
   return (
     <Tabs
       ref={tabsRef}
       value={currentValue}
       onValueChange={handleTabChange}
-      className="w-full"
+      className="w-full scroll-mt-[85px]"
     >
       {/* Sticky tab bar */}
       <div
@@ -57,12 +62,8 @@ export default function TheMenuTabs({
           </div>
 
           {/* inner pill container for tabs */}
-          <div
-            className={cn(
-              "relative z-20 flex items-center justify-between gap-3"
-            )}
-          >
-            {/*label on the left */}
+          <div className="relative z-20 flex items-center justify-between gap-3">
+            {/* label on the left */}
             <div className="hidden md:block text-[11px] font-semibold tracking-[0.18em] uppercase text-primary-700/80 dark:text-primary-200/80">
               Menu Categories
             </div>
@@ -71,10 +72,10 @@ export default function TheMenuTabs({
               className={cn(
                 "flex h-auto w-full items-center justify-start gap-1.5 md:gap-2",
                 "overflow-x-auto scrollbar-none",
-                // visible pill bg
                 "bg-primary-100/90 dark:bg-primary-900/70",
                 "rounded-full px-2 py-1.5 shadow-inner"
               )}
+              aria-label="Menu categories"
             >
               {menuSections.map((tab) => (
                 <TabsTrigger
@@ -91,95 +92,70 @@ export default function TheMenuTabs({
       </div>
 
       {/* Content */}
-      {menuSections.map((section) => {
-        return (
-          <TabsContent
-            key={section.id}
-            value={section.id}
-            className="py-8 container-inner w-full group"
-          >
-            <div
-              className={cn(
-                "flex flex-col gap-6 mx-auto mt-4 md:mt-8 relative",
-                "rounded-3xl bg-primary-50 shadow-sm bg-dotted",
-                "dark:border-primary-800 dark:bg-primary-900/70",
-                "px-6 py-7 md:px-8 md:py-9",
-                "border hover:border-primary transition-colors duration-300"
-              )}
-            >
-              <div className="relative w-full flex justify-center">
-                {!!section.illustration && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={`/images/illustrations/${section.illustration}.svg`}
-                    alt=""
-                    aria-hidden="true"
-                    className={cn(
-                      "absolute inset-0 mx-auto",
-                      "w-3/4 md:w-1/2",
-                      "opacity-15 z-10",
-                      "pointer-events-none select-none",
-                      "object-contain"
-                    )}
-                  />
+
+      <TabsContent
+        key={activeSection.id}
+        value={activeSection.id}
+        className="py-8 container-inner w-full group"
+      >
+        <div
+          className={cn(
+            "relative mx-auto mt-4 md:mt-8 flex flex-col gap-6",
+            "rounded-3xl bg-primary-50 bg-dotted shadow-sm",
+            "dark:border-primary-800 dark:bg-primary-900/70",
+            "px-6 py-7 md:px-8 md:py-9",
+            "border hover:border-primary transition-colors duration-300"
+          )}
+        >
+          {/* section illustration + title */}
+          <div className="relative w-full flex justify-center">
+            {activeSection.illustration && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={`/images/illustrations/${activeSection.illustration}.webp`}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className={cn(
+                  "absolute inset-0 mx-auto",
+                  "w-3/4 md:w-1/2 max-w-[700px]",
+                  "opacity-[0.15] z-0",
+                  "pointer-events-none select-none object-contain",
+                  "mix-blend-multiply dark:mix-blend-overlay",
+                  "mask-[radial-gradient(circle_at_center,black_65%,transparent_85%)]"
                 )}
+                onError={(e) => {
+                  e.currentTarget.style.display = "none";
+                }}
+              />
+            )}
 
-                {/* title */}
-                <h2 className="text-2xl md:text-4xl font-bold uppercase tracking-widest text-primary-500 text-center">
-                  {section.title}
-                </h2>
-              </div>
+            <h2 className="relative z-10 text-center text-2xl md:text-4xl font-bold uppercase tracking-widest text-primary-500">
+              {activeSection.title}
+            </h2>
+          </div>
 
-              {section.items.map((item) => (
-                <div
-                  key={item.name}
-                  className={cn(
-                    "group relative py-1",
-                    item.isSmaller && "text-sm"
-                  )}
-                >
-                  <div className="flex items-center gap-3">
-                    <h3 className="font-semibold text-gray-900 dark:text-primary-50">
-                      {item.name}
-                    </h3>
-                    {item.badge && (
-                      <Badge className={cn("text-[10px]")} variant={"default"}>
-                        {item.badge}
-                        {item.badge === "ADD-ON" && <Plus />}
-                      </Badge>
-                    )}
-
-                    {/* dotted leader */}
-                    <div className="flex-1 border-t border-dotted border-primary-800 dark:border-primary-50 translate-y-1" />
-
-                    <div className="text-md font-extrabold text-primary-900 dark:text-primary-50 tabular-nums">
-                      {item.price}
-                    </div>
-                  </div>
-
-                  {!!item.description && (
-                    <p className=" dark:text-primary-50 mt-2 text-sm text-gray-600 group-hover:text-primary-500">
-                      {item.description}
-                    </p>
-                  )}
-                </div>
-              ))}
-            </div>
-          </TabsContent>
-        );
-      })}
+          {/* items */}
+          <MenuItemsList items={activeSection.items} />
+        </div>
+      </TabsContent>
 
       <Divider />
-      <footer className="mx-auto max-w-3xl text-center text-xs text-primary-800/70 dark:text-primary-100/60 space-y-3">
+
+      <footer className="mx-auto mt-6 max-w-3xl space-y-3 text-center text-xs text-primary-800/70 dark:text-primary-100/60">
         <p>
           Prices are in Jordanian Dinar. Please ask our team about allergens or
           dietary preferences.
         </p>
-        <p> WHOLE CAKE ORDERS AVAILABLE WITH HOUR NOTICE. ASK OUR TEAM </p>
+        <p>
+          WHOLE CAKE ORDERS AVAILABLE WITH{" "}
+          <span className="font-extrabold">24-HOUR </span> NOTICE. ASK OUR TEAM.
+        </p>
 
-        <div className="mt-10">
+        <div className="mt-8">
           <Divider />
-          <p className="uppercase font-semibold text-primary-900 dark:text-primary-200 tracking-wide flex items-center justify-center gap-1.5">
+          <p className="mt-4 flex items-center justify-center gap-1.5 font-semibold uppercase tracking-wide text-primary-900 dark:text-primary-200">
             <Clock className="h-3.5 w-3.5 opacity-80" />
             Opening Hours
           </p>

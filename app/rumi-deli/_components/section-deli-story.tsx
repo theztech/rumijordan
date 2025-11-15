@@ -87,15 +87,15 @@ export default function SectionOurDeliStory() {
 
             <p>
               Here we bake our{" "}
-              <strong className="text-primary-900 dark:text-primary-100">
+              <strong className="text-primary-900 dark:text-primary-100 font-normal italic">
                 breads
               </strong>
               , prepare{" "}
-              <strong className="text-primary-900 dark:text-primary-100">
+              <strong className="text-primary-900 dark:text-primary-100 font-normal italic">
                 sourdough manaqeesh
               </strong>
               , and{" "}
-              <strong className="text-primary-900 dark:text-primary-100">
+              <strong className="text-primary-900 dark:text-primary-100 font-normal italic">
                 develop recipes that connect technique with taste
               </strong>
               . We work with local and imported wheat, natural starters, and
@@ -104,19 +104,19 @@ export default function SectionOurDeliStory() {
             </p>
             <p>
               Our shelves carry flavors such as{" "}
-              <strong className="text-primary-900 dark:text-primary-100">
+              <strong className="text-primary-900 dark:text-primary-100 font-normal italic">
                 zaatar
               </strong>
               ,{" "}
-              <strong className="text-primary-900 dark:text-primary-100">
+              <strong className="text-primary-900 dark:text-primary-100 font-normal italic">
                 local white cheese
               </strong>
               ,{" "}
-              <strong className="text-primary-900 dark:text-primary-100">
+              <strong className="text-primary-900 dark:text-primary-100 font-normal italic">
                 halva
               </strong>
               , and{" "}
-              <strong className="text-primary-900 dark:text-primary-100">
+              <strong className="text-primary-900 dark:text-primary-100 font-normal italic">
                 condiments made with patience and care
               </strong>
               . Each item tells a story about ingredients and about the people
