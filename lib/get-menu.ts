@@ -23,11 +23,11 @@ export type MenuTab = {
   sectionLabel: string;
 };
 
-export const revalidate = 1; // 30 days
+export const revalidate = 2592000; // 30 days
 
 const Badge = z.preprocess(
   (v) => (typeof v === "string" && v.trim() === "" ? undefined : v),
-  z.enum(["NEW", "ADD-ON", "GLUTEN-FREE"]).optional()
+  z.enum(["NEW", "ADD-ON", "GLUTEN-FREE"]).optional(),
 );
 
 /** CSV row schema (validates bad cells gracefully) */
@@ -91,8 +91,14 @@ function parseCsv(text: string): Row[] {
   return rows.filter((r) => r.available.toUpperCase() === "TRUE");
 }
 
-export async function getRemoteMenu(remotUrl: string) {
-  const res = await fetch(remotUrl!, { next: { revalidate } });
+export async function getRemoteMenu(remoteUrl: string) {
+  const res = await fetch(remoteUrl, {
+    next: {
+      revalidate,
+      tags: ["rumi-deli-menu"],
+    },
+  });
+
   const csv = await res.text();
   const rows = parseCsv(csv);
 
