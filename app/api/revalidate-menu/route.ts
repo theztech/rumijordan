@@ -10,11 +10,10 @@ export async function GET(request: Request) {
       {
         ok: false,
         message:
-          "Invalid secret ... Please check your key or contact Zeidan -__- ",
+          "Invalid secret ... Please check your secret key or contact Zeidan -__- ",
       },
       { status: 401 },
     );
-  }
   }
 
   revalidateTag("rumi-deli-menu", "max");
