@@ -43,7 +43,7 @@ export default function SectionOurPhilosophy() {
         "relative overflow-hidden",
         // slightly deeper + warmer than Our Story
         "bg-primary-200/80 dark:bg-background",
-        "border-t border-primary-100/80 dark:border-primary-800"
+        "border-t border-primary-100/80 dark:border-primary-800",
       )}
     >
       <div className="container-inner relative py-14 md:py-20">
@@ -99,9 +99,6 @@ export default function SectionOurPhilosophy() {
                   className="w-full object-cover h-full"
                   priority
                 />
-                <figcaption className="px-4 pb-4 pt-3 text-xs text-gray-600/90 dark:text-primary-400/90">
-                  Light inside Rumi at 7:00 AM
-                </figcaption>
               </figure>
             </div>
           </div>
