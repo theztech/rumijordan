@@ -1,4 +1,5 @@
 "use client";
+import B2BAlert from "@/components/b2b-alert";
 import { SVGLine } from "@/components/svg-line";
 import TheMenuTabs from "@/components/the-menu-tabs";
 import { RumiMenuSection } from "@/lib/get-menu";
@@ -66,7 +67,9 @@ export default function SectionRumiMenu({
             />
           </div>
         </motion.div>
+        <B2BAlert />
       </div>
+
       <TheMenuTabs menuSections={menuSections} />
     </section>
   );

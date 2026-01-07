@@ -2,6 +2,7 @@ import { Clock, MapPin } from "lucide-react";
 import { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "./_components/contact-form";
+import B2BAlert from "@/components/b2b-alert";
 
 export const metadata: Metadata = {
   title: "Contact Us - Rumi Cafe",
@@ -70,6 +71,8 @@ export default function ContactPage() {
               </div>
             </div>
           </div>
+
+          <B2BAlert withContactButton={false} />
         </div>
 
         {/* RIGHT — contact form */}
