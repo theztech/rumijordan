@@ -22,6 +22,15 @@ export default function Footer() {
           and presence.
         </p>
         <SocialLinks />
+        <div className="mt-4 h-px w-16 bg-primary-200/70 dark:bg-primary-100/40" />
+        <a
+          href="https://jaha.co/"
+          target="_blank"
+          rel="noopener external"
+          className="mt-3 block text-[11px] font-semibold uppercase tracking-[0.35em] text-primary-700 underline-offset-4 hover:underline dark:text-primary-50"
+        >
+          A Jahangir brand
+        </a>
       </div>
       <Border className="dark:invert" />
       <div className="container-inner py-4 text-center text-sm  text-primary-500 dark:text-primary-50">
