@@ -1,11 +1,24 @@
 import { Metadata } from "next";
 import SectionRumiMenu from "./_components/section-rumi-menu";
 import { getRemoteMenu } from "@/lib/get-menu";
+import { BreadcrumbJsonLd } from "@/components/schema/breadcrumb";
 
 export const metadata: Metadata = {
   title: "Our Menu – Rumi Café & Deli",
   description:
     "Explore the full Rumi Café and Rumi Deli menu — specialty coffees, fine teas, cold drinks, desserts, platters, sandwiches, manakeesh, and freshly baked bread. Crafted in Jabal Al-Lweibdeh since 2013.",
+  keywords: [
+    "Rumi Café menu",
+    "coffee menu Amman",
+    "specialty coffee Jabal Al Lweibdeh",
+    "tea menu Amman",
+    "café menu Jordan",
+    "Rumi Deli menu",
+    "desserts Amman",
+  ],
+  alternates: {
+    canonical: "/menu",
+  },
   openGraph: {
     title: "Our Menu – Rumi Café & Deli",
     description:
@@ -19,5 +32,15 @@ export default async function RumiMenuPage() {
   const { sections: deliSections } = await getRemoteMenu(
     process.env.DELI_SHEET_CSV_URL!
   );
-  return <SectionRumiMenu menuSections={[...sections, ...deliSections]} />;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", href: "/" },
+          { name: "Menu", href: "/menu" },
+        ]}
+      />
+      <SectionRumiMenu menuSections={[...sections, ...deliSections]} />
+    </>
+  );
 }

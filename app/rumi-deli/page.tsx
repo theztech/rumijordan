@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import SectionRumiDeliHero from "./_components/section-deli-hero";
 import SectionOurDeliStory from "./_components/section-deli-story";
 import TheDeliMenu from "./_components/section-the-menu-deli";
+import { BreadcrumbJsonLd } from "@/components/schema/breadcrumb";
 
 export const metadata: Metadata = {
   title: "Rumi Deli – Platters, Sandwiches, Manakeesh & More",
@@ -45,6 +46,12 @@ export default async function RumiDeliHome() {
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", href: "/" },
+          { name: "Rumi Deli", href: "/rumi-deli" },
+        ]}
+      />
       <SectionRumiDeliHero />
       <SectionOurDeliStory />
       <TheDeliMenu menuSections={sections} />

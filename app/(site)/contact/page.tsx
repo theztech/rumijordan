@@ -3,11 +3,19 @@ import { Metadata } from "next";
 import Link from "next/link";
 import ContactForm from "./_components/contact-form";
 import B2BAlert from "@/components/b2b-alert";
+import { BreadcrumbJsonLd } from "@/components/schema/breadcrumb";
 
 export const metadata: Metadata = {
   title: "Contact Us - Rumi Cafe",
   description:
-    "Reach out to Rumi Café in Jabal Al Lweibdeh, Amman. Find our location, working hours, and ways to connect with our team and we are ahappy to reply.",
+    "Reach out to Rumi Café in Jabal Al Lweibdeh, Amman. Find our location, working hours, and ways to connect with our team and we are happy to reply.",
+  keywords: [
+    "Rumi Café contact",
+    "café Amman contact",
+    "Jabal Al Lweibdeh café",
+    "Rumi Jordan location",
+    "coffee shop Amman",
+  ],
   openGraph: {
     title: "Contact Us - Rumi Café",
     description:
@@ -19,10 +27,17 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <section
-      aria-label="Contact Us - Rumi Cafe"
-      className="relative max-md:py-32 overflow-hidden bg-background md:py-[120px]"
-    >
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", href: "/" },
+          { name: "Contact", href: "/contact" },
+        ]}
+      />
+      <section
+        aria-label="Contact Us - Rumi Cafe"
+        className="relative max-md:py-32 overflow-hidden bg-background md:py-[120px]"
+      >
       <div className="container-inner grid gap-12 lg:grid-cols-2 lg:gap-20">
         {/* LEFT — intro + quick info */}
         <div className="flex flex-col justify-center">
@@ -80,6 +95,7 @@ export default function ContactPage() {
           <ContactForm />
         </div>
       </div>
-    </section>
+      </section>
+    </>
   );
 }

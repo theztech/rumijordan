@@ -1,4 +1,5 @@
 import { ThemeProvider } from "@/components/theme-provider";
+import { LocalBusinessJsonLd } from "@/components/schema/local-business";
 import type { Metadata } from "next";
 import { Berkshire_Swash } from "next/font/google";
 import localFont from "next/font/local";
@@ -37,14 +38,30 @@ export const metadata: Metadata = {
   },
   description:
     "Rumi Café is a neighborhood space in Jabal Al Lweibdeh, Amman, serving specialty coffee, fine tea, and moments of connection since 2013.",
+  keywords: [
+    "Rumi Café",
+    "Rumi Jordan",
+    "coffee shop Amman",
+    "café Jabal Al Lweibdeh",
+    "specialty coffee Amman",
+    "tea house Amman",
+    "Amman café",
+    "neighborhood café Jordan",
+  ],
   openGraph: {
     title: "Rumi Café – A Neighborhood Café in Amman",
     description:
-      "A café rooted in Amman’s culture — serving specialty coffee, fine tea, and community since 2013.",
+      "A café rooted in Amman's culture — serving specialty coffee, fine tea, and community since 2013.",
     url: siteUrl,
     siteName: "Rumi Café",
     locale: "en_JO",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Rumi Café – A Neighborhood Café in Amman",
+    description:
+      "A café rooted in Amman's culture — serving specialty coffee, fine tea, and community since 2013.",
   },
   metadataBase: new URL(siteUrl),
   alternates: {
@@ -71,6 +88,7 @@ export default function RootLayout({
         >
           {children}
         </ThemeProvider>
+        <LocalBusinessJsonLd />
         <Analytics />
       </body>
     </html>
