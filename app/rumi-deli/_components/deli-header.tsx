@@ -1,5 +1,6 @@
 "use client";
 
+import B2BBanner, { useB2BBannerState } from "@/components/b2b-banner";
 import { NavLink } from "@/components/nav-item";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,10 @@ export default function HeaderDeli() {
   const pathname = usePathname();
   const isHome = pathname === "/rumi-deli";
   const [activeId, setActiveId] = useState<string | null>(null);
+  const { isVisible: bannerVisible, isClosing: bannerClosing, handleClose: closeBanner } = useB2BBannerState();
+
+  // Calculate if banner is actually showing
+  const showBanner = bannerVisible && !bannerClosing;
 
   useEffect(() => {
     if (!isHome) return;
@@ -57,10 +62,13 @@ export default function HeaderDeli() {
   }, [isHome]); // don't include activeId to keep observer stable
 
   return (
-    <header
-      className="fixed top-0 left-0 right-0 z-50 border-b border-gray-200 bg-background/80 backdrop-blur
+    <>
+      <B2BBanner isVisible={bannerVisible} isClosing={bannerClosing} onClose={closeBanner} />
+      <header
+        style={{ top: showBanner ? "40px" : "0px" }}
+        className="fixed left-0 right-0 z-50 border-b border-gray-200 bg-background/80 backdrop-blur transition-all duration-300 ease-out
 dark:border-[#3a2a1f] dark:bg-[#1b140d]/80"
-    >
+      >
       <div className="mx-auto flex items-center justify-between container-inner py-4">
         {/* Logo */}
         <Link
@@ -103,5 +111,6 @@ dark:border-[#3a2a1f] dark:bg-[#1b140d]/80"
         </div>
       </div>
     </header>
+    </>
   );
 }

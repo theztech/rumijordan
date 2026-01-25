@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { Clock } from "lucide-react";
 import * as React from "react";
 import B2BAlert from "./b2b-alert";
+import { BANNER_HEIGHT, useIsBannerVisible } from "./b2b-banner";
 import MenuItemsList from "./menu-items-list";
 import { Divider } from "./subtle-divider";
 
@@ -16,6 +17,7 @@ export default function TheMenuTabs({
   const [currentValue, setCurrentValue] = React.useState<string>(
     menuSections[0]?.id ?? ""
   );
+  const isBannerVisible = useIsBannerVisible();
 
   // We scroll the whole Tabs root into view when switching sections
   const tabsRef = React.useRef<HTMLDivElement | null>(null);
@@ -44,12 +46,14 @@ export default function TheMenuTabs({
         ref={tabsRef}
         value={currentValue}
         onValueChange={handleTabChange}
-        className="w-full scroll-mt-[85px]"
+        style={{ scrollMarginTop: isBannerVisible ? `${85 + BANNER_HEIGHT}px` : "85px" }}
+        className="w-full"
       >
         {/* Sticky tab bar - cleaner design */}
         <div
+          style={{ top: isBannerVisible ? `${75 + BANNER_HEIGHT}px` : "75px" }}
           className={cn(
-            "sticky top-[75px] z-30 w-full",
+            "sticky z-30 w-full transition-all duration-300",
             "border-b border-primary-200/50 dark:border-primary-800/30",
             "bg-background/98 dark:bg-background/98",
             "backdrop-blur-md"
