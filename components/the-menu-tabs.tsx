@@ -2,6 +2,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RumiMenuSection } from "@/lib/get-menu";
 import { cn } from "@/lib/utils";
+import { AnimatePresence, motion } from "framer-motion";
 import { Clock } from "lucide-react";
 import * as React from "react";
 import B2BAlert from "./b2b-alert";
@@ -102,26 +103,36 @@ export default function TheMenuTabs({
           >
             {/* section illustration + title */}
             <div className="relative w-full flex flex-col items-center gap-4">
+              <AnimatePresence mode="wait">
               {activeSection.illustration && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <motion.img
+                  key={activeSection.id}
                   src={`/images/illustrations/${activeSection.illustration}.webp`}
                   alt=""
                   aria-hidden="true"
                   loading="lazy"
                   decoding="async"
+                  initial={{ opacity: 0, y: 30, scale: 0.92, filter: "blur(6px)" }}
+                  animate={{ opacity: 0.25, y: 0, scale: 1, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, y: -20, scale: 1.02, filter: "blur(4px)" }}
+                  transition={{
+                    duration: 0.7,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
                   className={cn(
                     "absolute inset-0 mx-auto top-0",
                     "w-2/3 md:w-1/2 max-w-[500px]",
-                    "opacity-[0.18] dark:opacity-[0.22] z-0",
+                    "z-0",
                     "pointer-events-none select-none object-contain",
-                    "mix-blend-multiply dark:mix-blend-overlay"
+                    "mix-blend-multiply dark:mix-blend-overlay dark:opacity-[0.28]"
                   )}
                   onError={(e) => {
                     e.currentTarget.style.display = "none";
                   }}
                 />
               )}
+            </AnimatePresence>
 
               <h2 className="relative z-10 text-center text-xl md:text-3xl font-semibold tracking-[0.15em] uppercase text-primary-600 dark:text-primary-400">
                 {activeSection.title}
