@@ -13,6 +13,16 @@ export default function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // Handle scroll state for header styling
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     if (!isHome) return;
@@ -57,14 +67,25 @@ export default function Header() {
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-50 border-b border-gray-200 bg-background/80 backdrop-blur
-dark:border-[#3a2a1f] dark:bg-[#1b140d]/80"
+      className={`
+        fixed top-0 left-0 right-0 z-50
+        transition-all duration-500 ease-out
+        ${
+          isScrolled
+            ? "border-b border-primary-200/40 dark:border-primary-800/40 bg-background/95 dark:bg-[#1b140d]/95 backdrop-blur-xl shadow-sm shadow-primary-900/5 dark:shadow-primary-900/20"
+            : "border-b border-transparent bg-background/70 dark:bg-[#1b140d]/70 backdrop-blur-md"
+        }
+      `}
     >
-      <div className="mx-auto flex items-center justify-between container-inner py-4">
+      <div
+        className={`mx-auto flex items-center justify-between container-inner transition-all duration-500 ease-out ${
+          isScrolled ? "py-3 md:py-3.5" : "py-5 md:py-6"
+        }`}
+      >
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center"
+          className="flex items-center group transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98]"
           aria-label="Rumi — Home"
           onClick={() => setActiveId(null)}
         >
@@ -72,12 +93,16 @@ dark:border-[#3a2a1f] dark:bg-[#1b140d]/80"
           <img
             src="/logo-rumi.svg"
             alt="Rumi Cafe Logo"
-            className="w-32 h-auto"
+            className={`h-auto transition-all duration-500 ease-out ${
+              isScrolled
+                ? "w-28 md:w-32"
+                : "w-36 md:w-40"
+            } group-hover:opacity-90`}
           />
         </Link>
 
         {/* Navigation */}
-        <nav className="hidden md:flex items-center gap-4">
+        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
           {navLinks.map((link) => (
             <NavLink
               key={link.href}
@@ -90,15 +115,22 @@ dark:border-[#3a2a1f] dark:bg-[#1b140d]/80"
         </nav>
 
         {/* Right Side with mobile menu */}
-        <div className="flex items-center space-x-4">
-          <Button asChild variant="default" className="hidden md:inline-flex">
-            <Link href="/rumi-deli">
-              Explore Rumi Deli
-              <ArrowRight className="h-4 w-4" />
+        <div className="flex items-center gap-3 md:gap-4">
+          <Button
+            asChild
+            variant="default"
+            size={isScrolled ? "default" : "lg"}
+            className="hidden md:inline-flex group relative overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-primary-500/20 dark:hover:shadow-primary-500/10 hover:-translate-y-0.5 active:translate-y-0"
+          >
+            <Link href="/rumi-deli" className="flex items-center gap-2">
+              <span className="relative z-10">Explore Rumi Deli</span>
+              <ArrowRight className="h-4 w-4 relative z-10 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </Button>
 
-          <ThemeToggle />
+          <div className="flex items-center">
+            <ThemeToggle />
+          </div>
           <MobileMenu activeId={activeId} pathname={pathname} />
         </div>
       </div>
