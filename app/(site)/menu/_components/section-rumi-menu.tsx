@@ -16,9 +16,9 @@ export default function SectionRumiMenu({
     <section
       id="our-menu"
       aria-labelledby="our-menu-heading"
-      className="bg-primary-100 dark:bg-background pb-14 pt-32 md:pb-20 md:pt-42 bg-dotted"
+      className="bg-background dark:bg-background pb-16 pt-28 md:pb-24 md:pt-36"
     >
-      <div className="container-inner mb-10">
+      <div className="container-inner mb-12 md:mb-16">
         {/* header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -29,27 +29,48 @@ export default function SectionRumiMenu({
             delay: 0.1,
           }}
           viewport={{ once: true, amount: 0.3 }}
-          className="max-w-3xl mx-auto text-center relative"
+          className="max-w-4xl mx-auto text-center relative"
         >
-          <p className="eyebrow inline-flex items-center justify-center gap-2">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="eyebrow inline-flex items-center justify-center gap-2 mb-6"
+          >
             Our Menu <SVGLine />
-          </p>
+          </motion.p>
 
-          <h2 id="our-menu-heading" className="section-heading">
+          <motion.h2
+            id="our-menu-heading"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            viewport={{ once: true }}
+            className="section-heading mb-6"
+          >
             Crafted with care, served <br className="hidden md:block" /> with
             heart
-          </h2>
+          </motion.h2>
 
-          <p className="section-description mx-auto">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            viewport={{ once: true }}
+            className="section-description mx-auto text-primary-700/80 dark:text-primary-200/70"
+          >
             From morning coffee to evening tea, every cup and bite reflects our
             love for simple, honest flavor.
-          </p>
+          </motion.p>
 
+          {/* Subtle illustration background */}
           <div
             aria-hidden="true"
             className={cn(
               "pointer-events-none absolute inset-0 z-0",
-              "flex items-center justify-start"
+              "flex items-center justify-center",
+              "-top-8 md:-top-12"
             )}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -58,11 +79,11 @@ export default function SectionRumiMenu({
               alt=""
               className={cn(
                 "select-none",
-                "opacity-40",
+                "opacity-[0.20] dark:opacity-[0.25]",
                 "mix-blend-multiply dark:mix-blend-overlay",
-                "max-w-[600px] md:max-w-[700px]",
-                "w-[75%] md:w-[50%]",
-                "mask-[radial-gradient(circle_at_center,black_65%,transparent_85%)]"
+                "max-w-[500px] md:max-w-[650px]",
+                "w-[60%] md:w-[45%]",
+                "object-contain"
               )}
             />
           </div>

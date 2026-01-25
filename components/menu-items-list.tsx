@@ -5,53 +5,75 @@ import React from "react";
 import { Badge } from "./ui/badge";
 
 const glutenFreeBadgeClass = cn(
-  "text-[10px] font-semibold px-2 py-0.5 rounded-full",
+  "text-[10px] font-medium px-2 py-0.5 rounded-md",
   // light mode
-  "bg-lime-100 text-lime-700 border border-lime-300",
+  "bg-lime-50 text-lime-700 border border-lime-200",
   // dark mode
-  "dark:bg-lime-900 dark:text-lime-200 dark:border-lime-700"
+  "dark:bg-lime-950/50 dark:text-lime-300 dark:border-lime-800"
 );
 
 function MenuRow({ item }: { item: MenuItem }) {
   return (
-    <li className={cn("group", item.isSmaller && "text-sm")}>
-      <div className="flex items-center gap-3">
-        <div className="flex items-baseline gap-2">
-          <p className="font-extrabold text-primary-900 dark:text-primary-100">
-            {item.name}
-          </p>
-          {item.badge && (
-            <Badge
-              className={cn(
-                "text-[10px]",
-                item.badge === "GLUTEN-FREE" && glutenFreeBadgeClass
-              )}
-              variant={"default"}
-            >
-              {item.badge}
-
-              {item.badge === "ADD-ON" && <Plus />}
-              {item.badge === "GLUTEN-FREE" && <WheatOff />}
-            </Badge>
+    <li
+      className={cn(
+        "group py-3 md:py-4",
+        "border-b border-primary-200/30 dark:border-primary-800/20",
+        "last:border-b-0",
+        "transition-colors duration-200",
+        "hover:bg-primary-50/30 dark:hover:bg-primary-900/10",
+        "-mx-2 px-2 rounded-md",
+        item.isSmaller && "text-sm"
+      )}
+    >
+      <div className="flex items-start md:items-center gap-3 md:gap-4">
+        <div className="flex-1 min-w-0">
+          <div className="flex items-baseline gap-2 flex-wrap">
+            <p className="font-semibold text-base md:text-lg text-primary-900 dark:text-primary-100 leading-tight">
+              {item.name}
+            </p>
+            {item.badge && (
+              <Badge
+                className={cn(
+                  "text-[10px] font-medium shrink-0",
+                  item.badge === "GLUTEN-FREE" && glutenFreeBadgeClass
+                )}
+                variant={"default"}
+              >
+                {item.badge === "ADD-ON" && (
+                  <>
+                    <Plus className="h-2.5 w-2.5 mr-0.5" />
+                    {item.badge}
+                  </>
+                )}
+                {item.badge === "GLUTEN-FREE" && (
+                  <>
+                    <WheatOff className="h-2.5 w-2.5 mr-0.5" />
+                    {item.badge}
+                  </>
+                )}
+                {item.badge !== "ADD-ON" && item.badge !== "GLUTEN-FREE" && item.badge}
+              </Badge>
+            )}
+          </div>
+          {!!item.description && (
+            <p className="mt-2 text-sm md:text-base text-primary-700/70 dark:text-primary-200/60 leading-relaxed">
+              {item.description}
+            </p>
           )}
         </div>
-        <div className="flex-1 border-t border-dotted border-foreground/40 translate-y-1" />
-        <div className="text-md font-medium text-primary-900 dark:text-primary-50 tabular-nums">
-          {item.price}
+        <div className="flex-shrink-0">
+          <div className="text-lg md:text-xl font-semibold text-primary-800 dark:text-primary-200 tabular-nums whitespace-nowrap">
+            {item.price}
+          </div>
         </div>
       </div>
-      {!!item.description && (
-        <p className="mt-1 text-sm text-primary-800/80 dark:text-primary-100/70 max-w-md">
-          {item.description}
-        </p>
-      )}
     </li>
   );
 }
 
 export default function MenuItemsList({ items }: { items: MenuItem[] }) {
   return (
-    <ul className="space-y-6">
+    <ul className="space-y-0">
       {items.map((item) => (
         <React.Fragment key={item.name}>
           <MenuRow item={item} />

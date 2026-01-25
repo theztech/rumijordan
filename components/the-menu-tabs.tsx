@@ -46,70 +46,58 @@ export default function TheMenuTabs({
         onValueChange={handleTabChange}
         className="w-full scroll-mt-[85px]"
       >
-        {/* Sticky tab bar */}
+        {/* Sticky tab bar - cleaner design */}
         <div
           className={cn(
             "sticky top-[75px] z-30 w-full",
-            "border-b border-primary-200/70 dark:border-primary-800/70",
-            "bg-primary-50/95 dark:bg-background/95",
-            "backdrop-blur-sm shadow-sm"
+            "border-b border-primary-200/50 dark:border-primary-800/30",
+            "bg-background/98 dark:bg-background/98",
+            "backdrop-blur-md"
           )}
         >
-          <div className="relative container-inner py-3">
-            {/* edge fades */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 right-0 z-10">
-              <div className="absolute left-0 top-0 h-full w-10 bg-linear-to-r from-primary-50 via-primary-50/60 to-transparent dark:from-background dark:via-background/60" />
-              <div className="absolute right-0 top-0 h-full w-10 bg-linear-to-l from-primary-50 via-primary-50/60 to-transparent dark:from-background dark:via-background/60" />
-            </div>
-
-            {/* inner pill container for tabs */}
-            <div className="relative z-20 flex items-center justify-between gap-3">
-              {/* label on the left */}
-              <div className="hidden md:block text-[11px] font-semibold tracking-[0.18em] uppercase text-primary-700/80 dark:text-primary-200/80">
-                Menu Categories
-              </div>
-
-              <TabsList
-                className={cn(
-                  "flex h-auto w-full items-center justify-start gap-1.5 md:gap-2",
-                  "overflow-x-auto scrollbar-none",
-                  "bg-primary-100/90 dark:bg-primary-900/70",
-                  "rounded-full px-2 py-1.5 shadow-inner"
-                )}
-                aria-label="Menu categories"
-              >
-                {menuSections.map((tab) => (
-                  <TabsTrigger
-                    key={tab.id}
-                    value={tab.id}
-                    className={tabTriggerClass}
-                  >
-                    {tab.title}
-                  </TabsTrigger>
-                ))}
-              </TabsList>
-            </div>
+          <div className="container-inner py-4 md:py-5">
+            <TabsList
+              className={cn(
+                "flex h-auto w-full items-center justify-start md:justify-center gap-1 md:gap-2",
+                "overflow-x-auto scrollbar-none",
+                "bg-transparent p-0",
+                "border-none",
+                "scroll-smooth"
+              )}
+              aria-label="Menu categories"
+            >
+              {menuSections.map((tab) => (
+                <TabsTrigger
+                  key={tab.id}
+                  value={tab.id}
+                  className={tabTriggerClass}
+                >
+                  {tab.title}
+                </TabsTrigger>
+              ))}
+            </TabsList>
           </div>
         </div>
 
         {/* Content */}
-
         <TabsContent
           key={activeSection.id}
           value={activeSection.id}
-          className="py-8 container-inner w-full group"
+          className="py-10 md:py-14 container-inner w-full group"
         >
           <div
             className={cn(
-              "relative mx-auto mt-4 md:mt-8 flex flex-col gap-6",
-              "rounded-3xl bg-primary-50 bg-dotted shadow-sm",
-              "dark:border-primary-800 dark:bg-primary-900/70",
-              "px-6 py-7 md:px-8 md:py-9",
-              "border hover:border-primary transition-colors duration-300"
+              "relative mx-auto max-w-4xl flex flex-col gap-8 md:gap-10",
+              "bg-card/50 dark:bg-card/30",
+              "rounded-2xl md:rounded-3xl",
+              "border border-primary-200/40 dark:border-primary-800/30",
+              "px-6 py-8 md:px-12 md:py-12",
+              "shadow-sm",
+              "backdrop-blur-sm"
             )}
           >
             {/* section illustration + title */}
-            <div className="relative w-full flex justify-center">
+            <div className="relative w-full flex flex-col items-center gap-4">
               {activeSection.illustration && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -119,12 +107,11 @@ export default function TheMenuTabs({
                   loading="lazy"
                   decoding="async"
                   className={cn(
-                    "absolute inset-0 mx-auto",
-                    "w-3/4 md:w-1/2 max-w-[700px]",
-                    "opacity-[0.15] z-0",
+                    "absolute inset-0 mx-auto top-0",
+                    "w-2/3 md:w-1/2 max-w-[500px]",
+                    "opacity-[0.18] dark:opacity-[0.22] z-0",
                     "pointer-events-none select-none object-contain",
-                    "mix-blend-multiply dark:mix-blend-overlay",
-                    "mask-[radial-gradient(circle_at_center,black_65%,transparent_85%)]"
+                    "mix-blend-multiply dark:mix-blend-overlay"
                   )}
                   onError={(e) => {
                     e.currentTarget.style.display = "none";
@@ -132,9 +119,12 @@ export default function TheMenuTabs({
                 />
               )}
 
-              <h2 className="relative z-10 text-center text-2xl md:text-4xl font-bold uppercase tracking-widest text-primary-500">
+              <h2 className="relative z-10 text-center text-xl md:text-3xl font-semibold tracking-[0.15em] uppercase text-primary-600 dark:text-primary-400">
                 {activeSection.title}
               </h2>
+              
+              {/* Subtle decorative line */}
+              <div className="relative z-10 w-16 h-px bg-gradient-to-r from-transparent via-primary-300/60 to-transparent dark:via-primary-600/40" />
             </div>
 
             {/* items */}
@@ -144,24 +134,25 @@ export default function TheMenuTabs({
 
         <Divider />
 
-        <footer className="mx-auto mt-6 max-w-3xl space-y-3 text-center text-xs text-primary-800/70 dark:text-primary-100/60">
-          <p>
-            Prices are in Jordanian Dinar. Please ask our team about allergens
-            or dietary preferences.
-          </p>
-          <p>
-            WHOLE CAKE ORDERS AVAILABLE WITH{" "}
-            <span className="font-extrabold">24-HOUR </span> NOTICE. ASK OUR
-            TEAM.
-          </p>
+        <footer className="mx-auto mt-10 md:mt-12 max-w-3xl space-y-4 text-center text-sm text-primary-700/70 dark:text-primary-200/60">
+          <div className="space-y-2">
+            <p>
+              Prices are in Jordanian Dinar. Please ask our team about allergens
+              or dietary preferences.
+            </p>
+            <p className="text-xs">
+              WHOLE CAKE ORDERS AVAILABLE WITH{" "}
+              <span className="font-semibold">24-HOUR </span> NOTICE. ASK OUR
+              TEAM.
+            </p>
+          </div>
 
-          <div className="mt-8">
-            <Divider />
-            <p className="mt-4 flex items-center justify-center gap-1.5 font-semibold uppercase tracking-wide text-primary-900 dark:text-primary-200">
-              <Clock className="h-3.5 w-3.5 opacity-80" />
+          <div className="mt-10 pt-8 border-t border-primary-200/40 dark:border-primary-800/30">
+            <p className="flex items-center justify-center gap-2 font-medium uppercase tracking-wider text-sm text-primary-800 dark:text-primary-200 mb-4">
+              <Clock className="h-4 w-4 opacity-70" />
               Opening Hours
             </p>
-            <ul className="mt-2 space-y-1">
+            <ul className="space-y-1.5 text-sm">
               <li>Saturday – Thursday: 7:00 AM – 11:30 PM</li>
               <li>Friday: 7:00 AM – prayer time</li>
               <li>Friday: after Friday’s prayer – 11:30 PM</li>
@@ -175,12 +166,18 @@ export default function TheMenuTabs({
 }
 
 const tabTriggerClass = cn(
-  "whitespace-nowrap rounded-full border border-transparent px-3.5 py-1.5 text-xs md:text-sm",
-  "font-medium tracking-[0.09em] uppercase",
-  "text-primary-800/80 dark:text-primary-100/70",
-  "bg-primary-50/70 dark:bg-primary-900/30",
-  "hover:bg-primary-100 dark:hover:bg-primary-900/50",
-  "transition-colors duration-200",
-  "data-[state=active]:bg-primary-900 data-[state=active]:text-primary-50",
-  "data-[state=active]:border-primary-900 data-[state=active]:shadow-sm"
+  "whitespace-nowrap rounded-lg border border-transparent",
+  "px-4 py-2 md:px-5 md:py-2.5",
+  "text-sm md:text-base",
+  "font-medium tracking-wide",
+  "text-primary-700/80 dark:text-primary-200/70",
+  "bg-transparent",
+  "flex-shrink-0",
+  "hover:bg-primary-100/60 dark:hover:bg-primary-900/30",
+  "hover:text-primary-900 dark:hover:text-primary-100",
+  "transition-all duration-200",
+  "data-[state=active]:bg-primary-600 dark:data-[state=active]:bg-primary-500",
+  "data-[state=active]:text-primary-50 dark:data-[state=active]:text-primary-900",
+  "data-[state=active]:border-primary-600 dark:data-[state=active]:border-primary-500",
+  "data-[state=active]:shadow-sm"
 );

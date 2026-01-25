@@ -15,8 +15,8 @@ export default function B2BAlert({
         B2B Supply
       </div>
 
-      <div className="mt-4 rounded-3xl border border-primary-500/20 bg-linear-to-br from-primary-50 via-white to-primary-100/70 p-6 text-primary-900 shadow-[0_16px_40px_-28px_rgba(0,0,0,0.35)] dark:border-primary-200/10 dark:bg-linear-to-br dark:from-amber-950/40 dark:via-amber-900/30 dark:to-stone-900/40 dark:text-primary-100 md:p-8">
-        <div className="grid gap-6 md:grid-cols-[1.4fr_0.6fr] md:items-center">
+      <div className="mt-4 rounded-3xl border border-primary-500/20 bg-linear-to-br from-primary-50 via-white to-primary-100/70 p-6 text-primary-900 shadow-[0_16px_40px_-28px_rgba(0,0,0,0.35)] dark:border-primary-200/10 dark:bg-linear-to-br dark:from-amber-950/40 dark:via-amber-900/30 dark:to-stone-900/40 dark:text-primary-100 md:p-8 shimmer relative">
+        <div className="grid gap-6 md:grid-cols-[1.4fr_0.6fr] md:items-center relative z-10">
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <Badge
