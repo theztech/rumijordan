@@ -8,12 +8,18 @@ import { useEffect, useState } from "react";
 import MobileMenu from "./mobile-menu";
 import { NavLink } from "./nav-item";
 import { ArrowRight } from "lucide-react";
+import B2BBanner, { useB2BBannerState } from "./b2b-banner";
 
 export default function Header() {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const isContactPage = pathname === "/contact";
   const [activeId, setActiveId] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const { isVisible: bannerVisible, isClosing: bannerClosing, handleClose: closeBanner } = useB2BBannerState();
+
+  // Calculate if banner is actually showing (visible, not closing, and not on contact page)
+  const showBanner = bannerVisible && !bannerClosing && !isContactPage;
 
   // Handle scroll state for header styling
   useEffect(() => {
@@ -66,17 +72,22 @@ export default function Header() {
   }, [isHome]); // don't include activeId to keep observer stable
 
   return (
-    <header
-      className={`
-        fixed top-0 left-0 right-0 z-50
-        transition-all duration-500 ease-out
+    <>
+      {!isContactPage && (
+        <B2BBanner isVisible={bannerVisible} isClosing={bannerClosing} onClose={closeBanner} />
+      )}
+      <header
+        style={{ top: showBanner ? "40px" : "0px" }}
+        className={`
+        fixed left-0 right-0 z-50
+        transition-all duration-300 ease-out
         ${
           isScrolled
             ? "border-b border-primary-200/40 dark:border-primary-800/40 bg-background/95 dark:bg-[#1b140d]/95 backdrop-blur-xl shadow-sm shadow-primary-900/5 dark:shadow-primary-900/20"
             : "border-b border-transparent bg-background/70 dark:bg-[#1b140d]/70 backdrop-blur-md"
         }
       `}
-    >
+      >
       <div
         className={`mx-auto flex items-center justify-between container-inner transition-all duration-500 ease-out ${
           isScrolled ? "py-3 md:py-3.5" : "py-5 md:py-6"
@@ -135,5 +146,6 @@ export default function Header() {
         </div>
       </div>
     </header>
+    </>
   );
 }

@@ -249,4 +249,16 @@
       transparent 100%
     );
   }
+
+  /* Dark shimmer for dark backgrounds regardless of theme */
+  .shimmer-dark::before {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.08) 30%,
+      rgba(255, 255, 255, 0.15) 50%,
+      rgba(255, 255, 255, 0.08) 70%,
+      transparent 100%
+    ) !important;
+  }
 }
