@@ -10,7 +10,7 @@ const jobsUrl =
 export const metadata: Metadata = {
   title: "Jobs",
   description:
-    "Explore career opportunities at Rumi Cafe and learn more about Jahangir Restaurant Management and Operation Company before continuing to our hiring platform.",
+    "Join the teams behind Oliva, Rumi Cafe & Deli, Bahi, and our Central Kitchen, then continue to our hiring platform to explore open positions.",
   keywords: [
     "Rumi Cafe jobs",
     "Rumi Cafe careers",
@@ -59,17 +59,14 @@ export default function JobsPage() {
               <p className="eyebrow">Careers</p>
               <h1 className="section-heading">Come Work With Us</h1>
               <p className="section-description mx-auto max-w-3xl">
-                Jahangir Restaurant Management and Operation Company was
-                established in 2011 and is a leading Jordanian company in the
-                food and beverage sector. The company is distinguished by its
-                innovation and high-quality services, aiming to provide an
-                exceptional dining experience for its customers while focusing
-                on developing the work environment and supporting young
-                Jordanians through training and qualification opportunities.
+                Join the teams behind Oliva, Rumi Cafe &amp; Deli, Bahi, and our
+                Central Kitchen, spaces shaped by care, consistency, and
+                attention to detail.
               </p>
               <p className="section-description mx-auto max-w-3xl">
-                Jahangir owns Oliva Pizza &amp; Pasta, Rumi Cafe, Bahi, and our
-                own Central Kitchen.
+                At Jahangir, we focus on the people behind the experience. We
+                create a work environment where individuals can learn, grow, and
+                take pride in what they do every day.
               </p>
 
               <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
@@ -108,63 +105,67 @@ export default function JobsPage() {
             </div>
 
             <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
-              <div className="rounded-[1.75rem] border border-primary-200/70 bg-primary-50/70 p-7 shadow-lg shadow-primary-900/5 dark:border-primary-700/35 dark:bg-[#20150f]/82 dark:shadow-black/20 md:p-8">
-                <p className="eyebrow">Our Culture</p>
+              <div className="flex flex-col justify-center rounded-[1.75rem] border border-primary-200/70 bg-primary-50/70 p-7 shadow-lg shadow-primary-900/5 dark:border-primary-700/35 dark:bg-[#20150f]/82 dark:shadow-black/20 md:p-8">
+                <p className="eyebrow">Why Join Jahangir</p>
                 <h2 className="section-heading text-3xl md:text-4xl">
-                  The Work Place &amp; People
+                  Built around people
                 </h2>
                 <p className="section-description max-w-none">
-                  With a team of dedicated individuals, Jahangir&apos;s success
-                  is powered by its people. The company invests heavily in
-                  training, providing an average of 200 hours of hands-on
-                  experience for every new hire. By fostering a collaborative
-                  and growth-oriented environment, Jahangir ensures its
-                  employees thrive while contributing to its mission.
+                  We care about the people behind the experience. Across every
+                  role and every brand, the work is shaped by support,
+                  consistency, and steady growth.
                 </p>
                 <p className="section-description max-w-none">
-                  Each person brings something special to the table, from our
-                  kitchen staff to our operations managers to our community
-                  engagement champions. Together, we work seamlessly to ensure
-                  that every experience is extraordinary.
-                </p>
-                <p className="section-description max-w-none">
-                  And with a team that&apos;s 100% Jordanian, we&apos;re proud
-                  to support local talent, creating opportunities and building a
-                  workforce that reflects the spirit of our country.
+                  The goal is simple: create an environment where people can
+                  learn, contribute, and take real pride in what they do every
+                  day.
                 </p>
               </div>
 
               <div className="rounded-[1.75rem] border border-primary-300/60 bg-card/85 p-7 shadow-lg shadow-primary-900/5 dark:border-primary-700/35 dark:bg-[#261912]/84 dark:shadow-black/20 md:p-8">
-                <p className="eyebrow">Why Join</p>
+                <p className="eyebrow">What You&apos;ll Find</p>
                 <h2 className="section-heading text-3xl md:text-4xl">
                   A place to grow
                 </h2>
                 <div className="mt-6 grid gap-4 text-left">
                   <div className="rounded-2xl border border-primary-200/70 bg-background/80 p-4 dark:border-primary-700/30 dark:bg-primary-950/28">
                     <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-700 dark:text-primary-300">
-                      Training
+                      Day One
                     </p>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      Around 200 hours of practical, hands-on experience for
-                      each new hire.
+                      Hands-on experience from day one.
                     </p>
                   </div>
                   <div className="rounded-2xl border border-primary-200/70 bg-background/80 p-4 dark:border-primary-700/30 dark:bg-primary-950/28">
                     <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-700 dark:text-primary-300">
-                      Team
+                      Development
                     </p>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      A collaborative environment shaped by people across
-                      kitchen, operations, and community.
+                      Real training and development opportunities.
                     </p>
                   </div>
                   <div className="rounded-2xl border border-primary-200/70 bg-background/80 p-4 dark:border-primary-700/30 dark:bg-primary-950/28">
                     <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-700 dark:text-primary-300">
-                      Local Impact
+                      Teamwork
                     </p>
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      A proudly 100% Jordanian team creating opportunities and
-                      supporting local talent.
+                      A supportive, team-driven environment.
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-primary-200/70 bg-background/80 p-4 dark:border-primary-700/30 dark:bg-primary-950/28">
+                    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-700 dark:text-primary-300">
+                      Growth
+                    </p>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                      Opportunities to grow within the company.
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-primary-200/70 bg-background/80 p-4 dark:border-primary-700/30 dark:bg-primary-950/28">
+                    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary-700 dark:text-primary-300">
+                      Meaning
+                    </p>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                      Work that is visible, valued, and meaningful.
                     </p>
                   </div>
                 </div>
