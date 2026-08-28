@@ -68,6 +68,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   robots: { index: true, follow: true },
+  other: {
+    author: "Omar Zeidan",
+  },
 };
 
 export default function RootLayout({
@@ -90,6 +93,16 @@ export default function RootLayout({
         </ThemeProvider>
         <LocalBusinessJsonLd />
         <Analytics />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `console.log("%cSite developed by Omar Zeidan", "font-weight:bold;");`,
+          }}
+        />
+        <div
+          dangerouslySetInnerHTML={{
+            __html: "<!-- Developed by Omar Zeidan -->",
+          }}
+        />
       </body>
     </html>
   );
