@@ -44,7 +44,7 @@ export default function SectionRumiDeliHero() {
           transition={{ delay: 0.6, duration: 0.8 }}
           className="text-[45px]/[52px] md:text-7xl/[75px] max-w-4xl relative text-center font-berkshire"
         >
-          From a neighborhood kitchen{" "}
+          Rumi Deli: from a neighborhood kitchen{" "}
           <span className="block md:inline">to a daily ritual</span>
         </motion.h1>
 
@@ -54,8 +54,8 @@ export default function SectionRumiDeliHero() {
           transition={{ delay: 0.9, duration: 0.8 }}
           className="text-xl max-w-xl relative text-center mx-auto"
         >
-          A continuation of Rumi Café, where the rhythm of craft, care, and calm
-          moves into the kitchen.
+          In Jabal Al-Lweibdeh, Amman, Rumi Deli makes breads, sourdough
+          manaqeesh, platters, and sandwiches.
         </motion.p>
         <motion.div
           initial={{ opacity: 0, y: -10 }}

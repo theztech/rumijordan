@@ -1,6 +1,4 @@
-import Script from "next/script";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rumijordan.com";
+import { siteUrl } from "@/lib/site-url";
 
 interface BreadcrumbItem {
   name: string;
@@ -24,12 +22,11 @@ export function BreadcrumbJsonLd({ items }: BreadcrumbJsonLdProps) {
   };
 
   return (
-    <Script
+    <script
       id="breadcrumb-schema"
       type="application/ld+json"
-      strategy="afterInteractive"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(breadcrumbSchema),
+        __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
       }}
     />
   );

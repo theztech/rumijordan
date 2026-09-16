@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Berkshire_Swash } from "next/font/google";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
+import { siteUrl } from "@/lib/site-url";
 
 import "./globals.css";
 
@@ -28,8 +29,6 @@ const berkshire = Berkshire_Swash({
   subsets: ["latin"],
   variable: "--font-berkshire",
 });
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const metadata: Metadata = {
   title: {
@@ -79,7 +78,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${rumiFont.variable} ${rumiFont.className} ${berkshire.variable} antialiased`}
       >

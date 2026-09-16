@@ -4,11 +4,14 @@ import SectionRumiDeliHero from "./_components/section-deli-hero";
 import SectionOurDeliStory from "./_components/section-deli-story";
 import TheDeliMenu from "./_components/section-the-menu-deli";
 import { BreadcrumbJsonLd } from "@/components/schema/breadcrumb";
+import { DeliMenuJsonLd } from "@/components/schema/deli-menu";
 
 export const metadata: Metadata = {
-  title: "Rumi Deli – Platters, Sandwiches, Manakeesh & More",
+  title: {
+    absolute: "Rumi Deli | Sourdough Bread, Manaqeesh & Sandwiches in Amman",
+  },
   description:
-    "Welcome to Rumi Deli in Jabal Al-Lweibdeh. Explore our space and browse the full Rumi Deli menu — platters and bowls, fresh sandwiches, manakeesh, and daily baked bread crafted with warm local flavors.",
+    "Rumi Deli in Jabal Al-Lweibdeh, Amman offers freshly baked bread, including Sourdough Loaf, alongside manaqeesh, platters and sandwiches. Explore the current deli menu.",
   keywords: [
     "Rumi Deli",
     "Rumi Cafe",
@@ -24,9 +27,9 @@ export const metadata: Metadata = {
     canonical: `/rumi-deli`,
   },
   openGraph: {
-    title: "Rumi Deli – Platters, Sandwiches, Manakeesh & Fresh Bread",
+    title: "Rumi Deli | Bread, Sourdough Manaqeesh & Sandwiches in Amman",
     description:
-      "Discover Rumi Deli in Jabal Al-Lweibdeh. Enjoy our full menu: Makdous & Labneh platters, fresh sandwiches, manakeesh, and artisanal bread baked daily.",
+      "Rumi Deli in Jabal Al-Lweibdeh, Amman makes breads, sourdough manaqeesh, platters and sandwiches. Explore the current deli menu.",
     url: `/rumi-deli`,
     siteName: "Rumi Deli",
     type: "website",
@@ -34,15 +37,18 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rumi Deli – Platters, Sandwiches, Manakeesh & Fresh Bread",
+    title: "Rumi Deli | Bread, Sourdough Manaqeesh & Sandwiches in Amman",
     description:
-      "Explore the full Rumi Deli experience in Jabal Al-Lweibdeh — including platters, sandwiches, manakeesh, and daily baked bread.",
+      "Rumi Deli in Jabal Al-Lweibdeh, Amman makes breads, sourdough manaqeesh, platters and sandwiches.",
     // inherits image
   },
 };
 
 export default async function RumiDeliHome() {
-  const { sections } = await getRemoteMenu(process.env.DELI_SHEET_CSV_URL!);
+  const { sections, available } = await getRemoteMenu(
+    process.env.DELI_SHEET_CSV_URL,
+    "DELI_SHEET_CSV_URL",
+  );
 
   return (
     <>
@@ -52,9 +58,10 @@ export default async function RumiDeliHome() {
           { name: "Rumi Deli", href: "/rumi-deli" },
         ]}
       />
+      {available && <DeliMenuJsonLd sections={sections} />}
       <SectionRumiDeliHero />
       <SectionOurDeliStory />
-      <TheDeliMenu menuSections={sections} />
+      <TheDeliMenu menuSections={sections} menuUnavailable={!available} />
     </>
   );
 }

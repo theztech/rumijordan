@@ -2,7 +2,7 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { RumiMenuSection } from "@/lib/get-menu";
 import { cn } from "@/lib/utils";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Clock } from "lucide-react";
 import * as React from "react";
 import B2BAlert from "./b2b-alert";
@@ -12,8 +12,12 @@ import { Divider } from "./subtle-divider";
 
 export default function TheMenuTabs({
   menuSections,
+  categoryHeadingLevel = 2,
+  menuUnavailable = false,
 }: {
   menuSections: RumiMenuSection[];
+  categoryHeadingLevel?: 2 | 3;
+  menuUnavailable?: boolean;
 }) {
   const [currentValue, setCurrentValue] = React.useState<string>(
     menuSections[0]?.id ?? ""
@@ -36,13 +40,21 @@ export default function TheMenuTabs({
     });
   }, []);
 
-  if (!menuSections.length) return null;
-
-  const activeSection =
-    menuSections.find((s) => s.id === currentValue) ?? menuSections[0];
+  if (!menuSections.length) {
+    return (
+      <p role="status" className="container-inner text-center text-primary-700 dark:text-primary-200">
+        The menu is temporarily unavailable. Please check back soon.
+      </p>
+    );
+  }
 
   return (
     <>
+      {menuUnavailable && (
+        <p role="status" className="container-inner text-center text-primary-700 dark:text-primary-200">
+          Some menu sections are temporarily unavailable. Please check back soon.
+        </p>
+      )}
       <Tabs
         ref={tabsRef}
         value={currentValue}
@@ -85,9 +97,11 @@ export default function TheMenuTabs({
         </div>
 
         {/* Content */}
-        <TabsContent
-          key={activeSection.id}
-          value={activeSection.id}
+        {menuSections.map((section) => <TabsContent
+          key={section.id}
+          value={section.id}
+          forceMount
+          hidden={currentValue !== section.id}
           className="py-10 md:py-14 container-inner w-full group"
         >
           <div
@@ -103,12 +117,9 @@ export default function TheMenuTabs({
           >
             {/* section illustration + title */}
             <div className="relative w-full flex flex-col items-center gap-4">
-              <AnimatePresence mode="wait">
-              {activeSection.illustration && (
-                // eslint-disable-next-line @next/next/no-img-element
+              {section.illustration && (
                 <motion.img
-                  key={activeSection.id}
-                  src={`/images/illustrations/${activeSection.illustration}.webp`}
+                  src={`/images/illustrations/${section.illustration}.webp`}
                   alt=""
                   aria-hidden="true"
                   loading="lazy"
@@ -132,20 +143,21 @@ export default function TheMenuTabs({
                   }}
                 />
               )}
-            </AnimatePresence>
 
-              <h2 className="relative z-10 text-center text-xl md:text-3xl font-semibold tracking-[0.15em] uppercase text-primary-600 dark:text-primary-400">
-                {activeSection.title}
-              </h2>
+              {categoryHeadingLevel === 3 ? (
+                <h3 className="relative z-10 text-center text-xl md:text-3xl font-semibold tracking-[0.15em] uppercase text-primary-600 dark:text-primary-400">{section.title}</h3>
+              ) : (
+                <h2 className="relative z-10 text-center text-xl md:text-3xl font-semibold tracking-[0.15em] uppercase text-primary-600 dark:text-primary-400">{section.title}</h2>
+              )}
               
               {/* Subtle decorative line */}
               <div className="relative z-10 w-16 h-px bg-gradient-to-r from-transparent via-primary-300/60 to-transparent dark:via-primary-600/40" />
             </div>
 
             {/* items */}
-            <MenuItemsList items={activeSection.items} />
+            <MenuItemsList items={section.items} headingLevel={categoryHeadingLevel === 3 ? 4 : 3} />
           </div>
-        </TabsContent>
+        </TabsContent>)}
 
         <Divider />
 

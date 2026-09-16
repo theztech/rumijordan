@@ -21,10 +21,6 @@ const baseStoryImages = [
   },
 ];
 
-const shuffledStoryImages = [...baseStoryImages].sort(
-  () => Math.random() - 0.5
-);
-
 export default function SectionOurStory() {
   return (
     <section
@@ -205,7 +201,7 @@ export default function SectionOurStory() {
             <div className="relative grid grid-cols-2 gap-4 lg:gap-5 group/image">
               {/* LEFT COLUMN — two stacked */}
               <div className="space-y-4">
-                {shuffledStoryImages.slice(0, 2).map((img) => (
+                {baseStoryImages.slice(0, 2).map((img) => (
                   <div
                     key={img.src}
                     className="overflow-hidden rounded-3xl border border-primary-100/80 dark:border-white/10 shadow-sm"
@@ -227,7 +223,7 @@ export default function SectionOurStory() {
 
               {/* RIGHT COLUMN — two stacked, offset down */}
               <div className="mt-6 space-y-4">
-                {shuffledStoryImages.slice(2, 4).map((img) => (
+                {baseStoryImages.slice(2, 4).map((img) => (
                   <div
                     key={img.src}
                     className="overflow-hidden rounded-3xl border border-primary-100/80 dark:border-white/10 shadow-sm"

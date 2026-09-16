@@ -3,26 +3,35 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "rumi-b2b-banner-dismissed";
 export const BANNER_HEIGHT = 40;
 
-export function useB2BBannerState() {
-  const [isVisible, setIsVisible] = useState(false);
-  const [isClosing, setIsClosing] = useState(false);
+function subscribeToBanner(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener("b2b-banner-closed", callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener("b2b-banner-closed", callback);
+  };
+}
 
-  useEffect(() => {
-    const isDismissed = localStorage.getItem(STORAGE_KEY);
-    if (!isDismissed) {
-      setIsVisible(true);
-    }
-  }, []);
+function getBannerSnapshot() {
+  return !localStorage.getItem(STORAGE_KEY);
+}
+
+function getServerBannerSnapshot() {
+  return false;
+}
+
+export function useB2BBannerState() {
+  const isVisible = useSyncExternalStore(subscribeToBanner, getBannerSnapshot, getServerBannerSnapshot);
+  const [isClosing, setIsClosing] = useState(false);
 
   const handleClose = () => {
     setIsClosing(true);
     setTimeout(() => {
-      setIsVisible(false);
       localStorage.setItem(STORAGE_KEY, "true");
       window.dispatchEvent(new Event("b2b-banner-closed"));
     }, 300);
@@ -33,31 +42,7 @@ export function useB2BBannerState() {
 
 // Simple hook to check if banner is showing (for components that need to adjust their position)
 export function useIsBannerVisible() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const isDismissed = localStorage.getItem(STORAGE_KEY);
-    setIsVisible(!isDismissed);
-
-    // Listen for storage changes (in case banner is dismissed)
-    const handleStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_KEY) {
-        setIsVisible(!e.newValue);
-      }
-    };
-    window.addEventListener("storage", handleStorage);
-
-    // Also listen for custom event for same-tab updates
-    const handleBannerClose = () => setIsVisible(false);
-    window.addEventListener("b2b-banner-closed", handleBannerClose);
-
-    return () => {
-      window.removeEventListener("storage", handleStorage);
-      window.removeEventListener("b2b-banner-closed", handleBannerClose);
-    };
-  }, []);
-
-  return isVisible;
+  return useSyncExternalStore(subscribeToBanner, getBannerSnapshot, getServerBannerSnapshot);
 }
 
 export default function B2BBanner({

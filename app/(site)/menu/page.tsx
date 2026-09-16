@@ -28,9 +28,13 @@ export const metadata: Metadata = {
 };
 
 export default async function RumiMenuPage() {
-  const { sections } = await getRemoteMenu(process.env.SHEET_CSV_URL!);
-  const { sections: deliSections } = await getRemoteMenu(
-    process.env.DELI_SHEET_CSV_URL!
+  const { sections, available: cafeAvailable } = await getRemoteMenu(
+    process.env.SHEET_CSV_URL,
+    "SHEET_CSV_URL",
+  );
+  const { sections: deliSections, available: deliAvailable } = await getRemoteMenu(
+    process.env.DELI_SHEET_CSV_URL,
+    "DELI_SHEET_CSV_URL",
   );
   return (
     <>
@@ -40,7 +44,7 @@ export default async function RumiMenuPage() {
           { name: "Menu", href: "/menu" },
         ]}
       />
-      <SectionRumiMenu menuSections={[...sections, ...deliSections]} />
+      <SectionRumiMenu menuSections={[...sections, ...deliSections]} menuUnavailable={!cafeAvailable || !deliAvailable} />
     </>
   );
 }
