@@ -9,8 +9,10 @@ import { motion } from "framer-motion";
 
 export default function SectionRumiMenu({
   menuSections,
+  menuUnavailable = false,
 }: {
   menuSections: RumiMenuSection[];
+  menuUnavailable?: boolean;
 }) {
   return (
     <section
@@ -41,7 +43,7 @@ export default function SectionRumiMenu({
             Our Menu <SVGLine />
           </motion.p>
 
-          <motion.h2
+          <motion.h1
             id="our-menu-heading"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -51,7 +53,7 @@ export default function SectionRumiMenu({
           >
             Crafted with care, served <br className="hidden md:block" /> with
             heart
-          </motion.h2>
+          </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 10 }}
@@ -91,7 +93,7 @@ export default function SectionRumiMenu({
         <B2BAlert />
       </div>
 
-      <TheMenuTabs menuSections={menuSections} />
+      <TheMenuTabs menuSections={menuSections} menuUnavailable={menuUnavailable} />
     </section>
   );
 }

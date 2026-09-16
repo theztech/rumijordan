@@ -10,8 +10,10 @@ import { motion } from "framer-motion";
 
 export default function TheDeliMenu({
   menuSections,
+  menuUnavailable = false,
 }: {
   menuSections: RumiMenuSection[];
+  menuUnavailable?: boolean;
 }) {
   return (
     <section
@@ -72,7 +74,7 @@ export default function TheDeliMenu({
 
         <B2BAlert />
       </div>
-      <TheMenuTabs menuSections={menuSections} />
+      <TheMenuTabs menuSections={menuSections} categoryHeadingLevel={3} menuUnavailable={menuUnavailable} />
     </section>
   );
 }

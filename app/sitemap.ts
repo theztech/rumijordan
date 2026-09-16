@@ -1,37 +1,30 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL;
-  const lastModified = new Date();
-
   return [
     {
-      url: `${baseUrl}/`,
-      lastModified,
+      url: `${siteUrl}/`,
       changeFrequency: "monthly",
       priority: 1,
     },
     {
-      url: `${baseUrl}/contact`,
-      lastModified,
+      url: `${siteUrl}/contact`,
       changeFrequency: "yearly",
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/rumi-deli`,
-      lastModified,
+      url: `${siteUrl}/rumi-deli`,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/menu`,
-      lastModified,
+      url: `${siteUrl}/menu`,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/jobs`,
-      lastModified,
+      url: `${siteUrl}/jobs`,
       changeFrequency: "monthly",
       priority: 0.7,
     },

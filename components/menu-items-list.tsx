@@ -12,7 +12,7 @@ const glutenFreeBadgeClass = cn(
   "dark:bg-lime-950/50 dark:text-lime-300 dark:border-lime-800"
 );
 
-function MenuRow({ item }: { item: MenuItem }) {
+function MenuRow({ item, headingLevel }: { item: MenuItem; headingLevel: 3 | 4 }) {
   return (
     <li
       className={cn(
@@ -28,9 +28,11 @@ function MenuRow({ item }: { item: MenuItem }) {
       <div className="flex items-start md:items-center gap-3 md:gap-4">
         <div className="flex-1 min-w-0">
           <div className="flex items-baseline gap-2 flex-wrap">
-            <p className="font-semibold text-base md:text-lg text-primary-900 dark:text-primary-100 leading-tight">
-              {item.name}
-            </p>
+            {headingLevel === 4 ? (
+              <h4 className="font-semibold text-base md:text-lg text-primary-900 dark:text-primary-100 leading-tight">{item.name}</h4>
+            ) : (
+              <h3 className="font-semibold text-base md:text-lg text-primary-900 dark:text-primary-100 leading-tight">{item.name}</h3>
+            )}
             {item.badge && (
               <Badge
                 className={cn(
@@ -71,12 +73,12 @@ function MenuRow({ item }: { item: MenuItem }) {
   );
 }
 
-export default function MenuItemsList({ items }: { items: MenuItem[] }) {
+export default function MenuItemsList({ items, headingLevel = 3 }: { items: MenuItem[]; headingLevel?: 3 | 4 }) {
   return (
     <ul className="space-y-0">
       {items.map((item) => (
         <React.Fragment key={item.name}>
-          <MenuRow item={item} />
+          <MenuRow item={item} headingLevel={headingLevel} />
         </React.Fragment>
       ))}
     </ul>

@@ -91,15 +91,26 @@ function parseCsv(text: string): Row[] {
   return rows.filter((r) => r.available.toUpperCase() === "TRUE");
 }
 
-export async function getRemoteMenu(remoteUrl: string) {
-  const res = await fetch(remoteUrl, {
-    next: {
-      revalidate,
-      tags: ["rumi-deli-menu"],
-    },
-  });
+export async function getRemoteMenu(remoteUrl: string | undefined, sourceName: string) {
+  if (!remoteUrl) {
+    console.error(`Menu unavailable: ${sourceName} is not configured.`);
+    return { sections: [] as RumiMenuSection[], fetchedAt: null, available: false };
+  }
 
-  const csv = await res.text();
+  let csv: string;
+  try {
+    const res = await fetch(remoteUrl, {
+      next: {
+        revalidate,
+        tags: ["rumi-deli-menu"],
+      },
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    csv = await res.text();
+  } catch (error) {
+    console.error(`Menu unavailable: could not load ${sourceName}.`, error);
+    return { sections: [] as RumiMenuSection[], fetchedAt: null, available: false };
+  }
   const rows = parseCsv(csv);
 
   // group by section_id
@@ -149,5 +160,5 @@ export async function getRemoteMenu(remoteUrl: string) {
     }));
 
   const fetchedAt = new Date().toISOString(); // UTC ISO string
-  return { sections, fetchedAt };
+  return { sections, fetchedAt, available: sections.length > 0 };
 }
